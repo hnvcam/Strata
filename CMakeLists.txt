@@ -339,6 +339,15 @@ if(STRATA_BUILD_TESTS)
   add_executable(batch_telemetry_test src/core/batch_telemetry_test.cpp)
   target_include_directories(batch_telemetry_test PRIVATE include)
   add_test(NAME batch_telemetry_test COMMAND batch_telemetry_test)
+  # #5697: evicting a parked conversation returns its RAM to the system (Linux/glibc).
+  add_executable(conversation_heap_test src/core/conversation_heap_test.cpp)
+  target_include_directories(conversation_heap_test PRIVATE include)
+  add_test(NAME conversation_heap_test COMMAND conversation_heap_test)
+
+  # #5108: every MMQ tile read stays inside the row table (header-only, no GPU).
+  add_executable(mmq_ids_margin_test tests/prefill/mmq_ids_margin_test.cpp)
+  target_include_directories(mmq_ids_margin_test PRIVATE include)
+  add_test(NAME mmq_ids_margin_test COMMAND mmq_ids_margin_test)
   add_executable(logit_bias_test src/core/logit_bias_test.cpp)
   target_include_directories(logit_bias_test PRIVATE include)
   add_test(NAME logit_bias_test COMMAND logit_bias_test)

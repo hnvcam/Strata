@@ -119,11 +119,30 @@ model previously encountered the MMQ over-read.
 
 ## Runtime and rollback
 
-The installed `engine/strata`, its library and build metadata, both local
-model configs, the Qwen3.6 launcher and full 248,320-token draft vocabulary
-remain at the saved baseline. Their backup manifest is
+At the end of source validation, the installed engine, library and build
+metadata, both local model configs, the Qwen3.6 launcher and full
+248,320-token draft vocabulary still matched the saved baseline. Its manifest is
 `engine/.runtime-backups/mtp_enhanced-20261115T050414Z/manifest.json`.
-The source rollback point is `mtp_enhanced`. This source change does not
-install a new engine, stop a process or restart the server.
-All seven protected runtime/configuration/vocabulary files were compared
-with the backup's SHA-256 values after validation and are unchanged.
+The source rollback point is `mtp_enhanced`.
+
+The user then gave standing authorization to build and install fixes without
+asking for installation permission again. The validated executable and
+matching K-quant library were installed into `engine/` on 2026-11-15 using
+verified temporary files and atomic renames. Installed hashes match the
+build hashes above, and the installed `--help` command exited 0. `BUILD.json`
+records source commit `389c4483`, the backported commits, matching source
+fingerprint, installed hashes and rollback location. Version stays 0.1.54
+with local backports; this is not the upstream 0.1.59 release.
+
+No Strata engine or server was found by the host process check before
+installation. No process was stopped, started or restarted. Model configs,
+the launcher and the full draft vocabulary remain unchanged by SHA-256.
+No model inference test has been run on the installed build.
+
+Build/test logs, installed help output and the installation manifest are
+retained at `engine/.build-records/389c4483-memory-safety/`. The task's
+temporary builds, staging files and compiler cache were removed after
+installation. Three obsolete runtime backups were removed; their small
+JSON metadata was retained with the build records. The verified
+`mtp_enhanced` backup is the single retained rollback runtime. Saved
+benchmarks, model files and unrelated work were not removed.

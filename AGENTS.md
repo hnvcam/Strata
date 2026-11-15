@@ -67,13 +67,21 @@ Source setup does not make an unsupported model or backend compatible. Strata's 
 
 ## Working on the code
 
-- **Never kill or restart the Strata server or engine on your own: it runs the model you are running on.**
-  Replacing `engine/strata` or applying a config change that needs a restart means asking the user first and
-  letting them restart it (their own terminal, or START-HERE). This also means a running engine holds
-  `engine/strata` busy: copy the new binary only after the user has stopped it.
-- Deliver requested upstream updates on `main` and, when installation is requested, in `engine/strata`.
-  Temporary builds are fine for validation; do not leave the final update on a separate branch or as a staged
-  runtime unless the user asks. Keep the stop/restart rule above and preserve a rollback backup.
+- **A requested fix includes building, validating and installing it.** The user gives standing authorization:
+  after the relevant checks pass, replace `engine/strata` and any matching runtime libraries, update
+  `engine/BUILD.json`, verify the installed hashes and run `--help`. Do not ask again for installation permission
+  or finish with only source changes or a staged runtime unless the user explicitly asks for that.
+- Deliver fixes and requested upstream updates on `main` and in the installed engine. Preserve the user's
+  model files, configuration and full custom draft vocabulary. Keep one verified rollback runtime; retain
+  the `mtp_enhanced` tag and its baseline backup until the user asks to remove them. Clean up obsolete runtime
+  backups, duplicate staging copies and task-created temporary builds after successful installation. Keep the
+  small build/test records needed to explain what was installed. Do not delete unrelated work or saved benchmarks.
+- **Do not kill or restart the Strata server or engine on your own: it may run the model serving this session.**
+  Installation itself needs no further permission. Check processes first. On Linux, install through verified
+  temporary files beside the destination and atomic renames; never truncate a running executable or mapped library.
+  A running process keeps its old files until its next normal restart, so report installation and activation
+  separately. If the platform locks a file and prevents replacement, finish every other step and state the exact
+  remaining file. Leave process restarts to the user unless they explicitly authorize one.
 - How the engine works, every measured number, the API and all settings: [docs/DETAILS.md](docs/DETAILS.md) and
   the [paper](docs/paper/Strata-Paper.pdf).
 - The Terminal: [docs/TERMINAL.md](docs/TERMINAL.md) and [docs/TERMINAL_LAUNCH.md](docs/TERMINAL_LAUNCH.md). The app,

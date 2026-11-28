@@ -1,0 +1,158 @@
+[
+  {
+    "started_at_unix": 1795851306.288567,
+    "variant": "draftoff6-exclusive",
+    "round": 0,
+    "kind": "english",
+    "wall_s": 10.211430057002872,
+    "ttft_s": 2.028666140002315,
+    "usage": {
+      "prompt_tokens": 60,
+      "completion_tokens": 192,
+      "total_tokens": 252,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 60,
+      "prompt_ms": 2002.1,
+      "prompt_per_token_ms": 33.368,
+      "prompt_per_second": 30.0,
+      "predicted_n": 192,
+      "predicted_ms": 8182.4,
+      "predicted_per_token_ms": 42.617,
+      "predicted_per_second": 23.5,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "8c4fc8381ebce42fc88ccc6ed76284bbf0d0272b351cbd60d21421517f4fd67d",
+    "text": "# Practical Guide to Finding and Fixing a Slow Python Data-Processing Program\n\n## 1. Find the culprit\n\n### 1. Profiling\nStart by measuring, not guessing.\n\n- **cProfile** is the default first tool. It reports call counts, cumulative time, and self time.\n```python\nimport cProfile\nimport pstats\n\nwith open(\"profile.txt\", \"w\") as f:\n    pr = cProfile.Profile()\n    pr.enable()\n    process_data()   # the code you're trying to fix\n    pr.disable()\n    pr.print_stats(f)\n\np = pstats.Stats(\"profile.txt\")\np.sort_stats(\"time\").print_stats(20)\n```\nLook for functions with high **self time** — that’s where the work actually",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+        }
+      ],
+      "temperature": 1.0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "seed": 12345
+    }
+  },
+  {
+    "started_at_unix": 1795851316.5004117,
+    "variant": "draftoff6-exclusive",
+    "round": 0,
+    "kind": "vietnamese",
+    "wall_s": 9.624058466997667,
+    "ttft_s": 2.349493203997554,
+    "usage": {
+      "prompt_tokens": 67,
+      "completion_tokens": 192,
+      "total_tokens": 259,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 67,
+      "prompt_ms": 2339.1,
+      "prompt_per_token_ms": 34.912,
+      "prompt_per_second": 28.6,
+      "predicted_n": 192,
+      "predicted_ms": 7274.0,
+      "predicted_per_token_ms": 37.885,
+      "predicted_per_second": 26.4,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "cf3ae7c77b8f278aafe98592cfc60394400ca2592ffc70b92e8921735654c2b5",
+    "text": "# Hướng dẫn xây dựng ứng dụng ghi chú cá nhân (NoteApp)\n\n## 1. Mục tiêu\n- Lưu ghi chú, hiển thị danh sách và tìm kiếm nhanh.\n- Đồng bộ dữ liệu giữa các phiên/thiết bị.\n- Sao lưu tự động và khôi phục khi cần.\n\n## 2. Kiến trúc tổng thể\n\n```text\nClient (UI)\n  ├─ NoteList / NoteEditor / Search\n  ├─ Cache (localStorage/IndexedDB)\n  └─ SyncQueue\n\nService / API\n  ├─ NoteService (CRUD)\n  ├─ SearchService\n  ├─ SyncService (push/pull)\n  └─ BackupService (export/import)\n\nStorage\n  ├─ Local DB\n  ├─ Remote DB/API\n  └─ Backup store\n```\n\n-",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+        }
+      ],
+      "temperature": 1.0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "seed": 12345
+    }
+  },
+  {
+    "started_at_unix": 1795851326.1252658,
+    "variant": "draftoff6-exclusive",
+    "round": 0,
+    "kind": "code",
+    "wall_s": 9.466769622002175,
+    "ttft_s": 2.3645613320004486,
+    "usage": {
+      "prompt_tokens": 62,
+      "completion_tokens": 192,
+      "total_tokens": 254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 2350.2,
+      "prompt_per_token_ms": 37.906,
+      "prompt_per_second": 26.4,
+      "predicted_n": 192,
+      "predicted_ms": 7101.7,
+      "predicted_per_token_ms": 36.988,
+      "predicted_per_second": 27.0,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "4818c735ff38d17ac9999074c9bcff433bf188726b14951d2b3a1cee89a4091f",
+    "text": "Here is a complete, self-contained Python module implementing a bounded, thread-safe LRU cache with TTL expiration, plus a test file and brief explanation.\n\n```python\n\"\"\"simple_lru_cache.py\n\nThread-safe, bounded LRU cache with per-entry TTL expiration.\n\nDesign\n------\n- Uses a standard dict plus Ordered/move-to-end bookkeeping. To keep\n  the implementation dependency-light and exact, we implement it with\n  a plain dict and explicit ordering via ``OrderedDict`` so that on each\n  hit/insert we move the key to the end (most-recently-used) and on\n  eviction we pop the oldest key from the front.\n- Locking strategy: a single ``threading.RLock`` protects the whole\n  cache. That keeps the critical section small and avoids ordering\n  bugs between per",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and the expiration behavior. Include all code without abbreviation."
+        }
+      ],
+      "temperature": 1.0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "seed": 12345
+    }
+  }
+]

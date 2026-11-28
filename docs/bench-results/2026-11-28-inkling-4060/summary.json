@@ -1,0 +1,16 @@
+{
+  "baseline_exclusive_tps_median": 13.1,
+  "selected_exclusive_tps_median": 26.2,
+  "ratio": 2.0,
+  "samples_each": 3,
+  "workers": 8,
+  "drafting": "off",
+  "context": 131072,
+  "gpu": "RTX 4060 only",
+  "full_computation": true,
+  "turbo": false,
+  "testing_stopped_at_user_request": true,
+  "server_pid": 1102991,
+  "engine_pid": 1103031,
+  "source_commit": "bf44c85a90e8c01210031ecd37b5b85054186e78"
+}

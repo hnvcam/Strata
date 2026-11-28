@@ -1,0 +1,13 @@
+{
+  "pid": 1019399,
+  "port": 1234,
+  "variant": "threads6-shared",
+  "owned_by_task": true,
+  "children": [
+    {
+      "pid": 1019439,
+      "name": "strata-inkling",
+      "threads": 11
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "authorized_by_user": true,
+  "stopped_pids": [
+    945283,
+    945286
+  ],
+  "at": 1795851040.1206794,
+  "compute_apps_after": [
+    "946850, GPU-228a7066-9aeb-f270-4f5a-2b65d5d0027e, 9142 MiB",
+    "945286, GPU-4af3555e-337b-abac-f887-4b6a34e8a698, 600 MiB",
+    "1062260, GPU-4af3555e-337b-abac-f887-4b6a34e8a698, 5648 MiB"
+  ]
+}

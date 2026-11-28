@@ -1,0 +1,15 @@
+{
+  "baseline_tps_median": 7.5,
+  "selected_tps_median": 22.35,
+  "ratio": 2.98,
+  "percent_faster": 198.0,
+  "baseline_ttft_median_s": 3.917698537999968,
+  "selected_ttft_median_s": 3.428556421999019,
+  "source_commit": "bf44c85a9",
+  "gpu_shared": true,
+  "selected_workers": 8,
+  "drafting": "off",
+  "context": 131072,
+  "all_experts_retained": true,
+  "turbo": false
+}

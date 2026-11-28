@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "model": "Inkling 2 Mini SQ-10",
+  "model_path": "/media/hnvcam/AI/LLAMA_Models/Inkling-2-Mini-SQ-10.strata",
+  "GPU": "NVIDIA GeForce RTX 4060 8 GB",
+  "GPU_UUID": "GPU-4af3555e-337b-abac-f887-4b6a34e8a698",
+  "CPU": "Intel Core i5-13500, 6 P cores + 8 E cores, 20 logical CPUs",
+  "RAM": "64 GB",
+  "context": 131072,
+  "parallel": 1,
+  "engine_version": "0.1.70",
+  "commit": "0ed77f19eaf2b3bb518ad29570d5ed416c024200",
+  "baseline_threads": "auto (10 on this CPU)",
+  "drafting": "DFlash2 on",
+  "KV": "k8v8, host offload auto",
+  "other_gpu_processes": {
+    "945283": "hey-gpt Python, 990 MiB on 4060",
+    "945286": "hey-gpt Python, 600 MiB on 4060"
+  },
+  "limitations": [
+    "Shared GPU load; preliminary screen only",
+    "Terminal regression tests also running during initial baseline",
+    "No Turbo expert skipping used"
+  ],
+  "selected_source_commit": "bf44c85a90e8c01210031ecd37b5b85054186e78",
+  "selected_engine_sha256": "8418bbb24cf275a6413ff0ba15fdf21cf989f95ad675e00e55ea029924908a64",
+  "selected_workers": 8,
+  "selected_drafting": "off",
+  "benchmark_temperature": 1.0,
+  "benchmark_reasoning_effort": "none",
+  "normal_reasoning_effort": "low",
+  "seed": 12345
+}

@@ -1,0 +1,41 @@
+{
+  "id": "chatcmpl-3b134d70f007462c950a77cd",
+  "object": "chat.completion",
+  "created": 1795850646,
+  "model": "inkling-2-mini-sq-10",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "42",
+        "reasoning_content": "The user asks: What is 17 plus 25? Give only the number.\n\n17 + 25 = 42.\n\nNeed answer only number. Ensure no extra text. Final should be just 42."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 28,
+    "completion_tokens": 52,
+    "total_tokens": 80,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 46
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 28,
+    "prompt_ms": 3405.9,
+    "prompt_per_token_ms": 121.639,
+    "prompt_per_second": 8.2,
+    "predicted_n": 52,
+    "predicted_ms": 2560.2,
+    "predicted_per_token_ms": 49.235,
+    "predicted_per_second": 20.3,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  }
+}

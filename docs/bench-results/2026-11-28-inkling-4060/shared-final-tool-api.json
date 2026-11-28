@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-f040817a23bb43dea3f5058c",
+  "object": "chat.completion",
+  "created": 1795850652,
+  "model": "inkling-2-mini-sq-10",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_90be4358a6b94537a50265b0",
+            "type": "function",
+            "function": {
+              "name": "lookup_weather",
+              "arguments": "{\"city\": \"Hanoi\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 130,
+    "completion_tokens": 12,
+    "total_tokens": 142,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 130,
+    "prompt_ms": 3409.1,
+    "prompt_per_token_ms": 26.224,
+    "prompt_per_second": 38.1,
+    "predicted_n": 12,
+    "predicted_ms": 714.6,
+    "predicted_per_token_ms": 59.55,
+    "predicted_per_second": 16.8,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  }
+}

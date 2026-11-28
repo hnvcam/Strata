@@ -1,0 +1,158 @@
+[
+  {
+    "started_at_unix": 1795851078.8903134,
+    "variant": "baseline-exclusive",
+    "round": 0,
+    "kind": "english",
+    "wall_s": 17.128572910998628,
+    "ttft_s": 2.4958579459998873,
+    "usage": {
+      "prompt_tokens": 60,
+      "completion_tokens": 192,
+      "total_tokens": 252,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 60,
+      "prompt_ms": 2466.6,
+      "prompt_per_token_ms": 41.11,
+      "prompt_per_second": 24.3,
+      "predicted_n": 192,
+      "predicted_ms": 14633.2,
+      "predicted_per_token_ms": 76.215,
+      "predicted_per_second": 13.1,
+      "draft_n": 213,
+      "draft_n_accepted": 94
+    },
+    "finish": "length",
+    "text_sha256": "3d6c80aa4c06011eaa2151677a298371afbdb16c96726344b36dfaa1e9951bc1",
+    "text": "# A Practical Guide to Finding and Fixing a Slow Python Data-Processing Program\n\nThis guide walks through profiling a Python data-processing routine, identifying the bottlenecks, fixing them, and validating the result. It covers runtime profiling, memory behavior, file I/O, parallelism, and a complete worked example.\n\n## 1. Establish baseline and expected behavior first\n\nBefore you optimize, define the workload clearly: dataset size, expected output, correctness checks, and a reproducible input. Add tests for correctness and a timing harness so every change can be compared against a controlled baseline. For example, record wall time, peak memory, CPU time, and number of iterations done per second. Avoid optimizing based on a single noisy run.\n\nA simple harness:\n\n```python\nimport time\n\ndef timed(fn, *args, **kwargs):\n    start = time.perf_counter",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+        }
+      ],
+      "temperature": 1.0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "seed": 12345
+    }
+  },
+  {
+    "started_at_unix": 1795851096.0195513,
+    "variant": "baseline-exclusive",
+    "round": 0,
+    "kind": "vietnamese",
+    "wall_s": 19.959911112000555,
+    "ttft_s": 2.846764632002305,
+    "usage": {
+      "prompt_tokens": 67,
+      "completion_tokens": 192,
+      "total_tokens": 259,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 67,
+      "prompt_ms": 2831.7,
+      "prompt_per_token_ms": 42.264,
+      "prompt_per_second": 23.7,
+      "predicted_n": 192,
+      "predicted_ms": 17112.4,
+      "predicted_per_token_ms": 89.127,
+      "predicted_per_second": 11.2,
+      "draft_n": 272,
+      "draft_n_accepted": 58
+    },
+    "finish": "length",
+    "text_sha256": "c43a4bb37b7a4d81a558b286a5e12b4dd26770e79d1bf5e044366a87f7891e3b",
+    "text": "# Hướng dẫn xây dựng ứng dụng ghi chú cá nhân\n\n## 1. Kiến trúc tổng thể\n\nỨng dụng gợi ý được chia thành lớp:\n- **Giao diện**: UI nhập/sửa/xóa ghi chú.\n- **Logic nghiệp vụ**: kiểm tra dữ liệu, lập chỉ mục tìm kiếm.\n- **Lưu trữ**: SQLite/Postgres hoặc IndexedDB/localStorage cho bản web.\n- **Đồng bộ**: REST API + WebSocket/polling hoặc dịch vụ đồng bộ (CRDT) cho đa thiết bị.\n- **Sao lưu**: export JSON/CSV định kỳ, snapshot lịch sử lưu trên máy cục hoặc cloud.\n\n## 2. Định dạng dữ liệu\n\nGhi chú nên được lưu dưới dạng JSON có schema rõ ràng, ví dụ:\n```json\n{\n  \"id\": \"u201_",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+        }
+      ],
+      "temperature": 1.0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "seed": 12345
+    }
+  },
+  {
+    "started_at_unix": 1795851115.9805446,
+    "variant": "baseline-exclusive",
+    "round": 0,
+    "kind": "code",
+    "wall_s": 16.92680237800232,
+    "ttft_s": 2.790706155999942,
+    "usage": {
+      "prompt_tokens": 62,
+      "completion_tokens": 192,
+      "total_tokens": 254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 2781.0,
+      "prompt_per_token_ms": 44.855,
+      "prompt_per_second": 22.3,
+      "predicted_n": 192,
+      "predicted_ms": 14135.9,
+      "predicted_per_token_ms": 73.624,
+      "predicted_per_second": 13.6,
+      "draft_n": 219,
+      "draft_n_accepted": 91
+    },
+    "finish": "length",
+    "text_sha256": "9f175dadb7c79a7288f35d985601fdc706c583053a9c9a48fb35528e8aaa6402",
+    "text": "Here's a complete, thread-safe LRU cache with TTL expiration.\n\n```python\n\"\"\"Thread-safe bounded LRU cache with per-entry TTL expiration.\n\nDesign notes\n-----------\n- A single ``threading.Lock`` guards the whole structure. This keeps\n  the implementation simple and avoids the complexity of lock striping,\n  at the cost of serializing access. For higher read throughput you can\n  switch to a read-write lock or striping buckets; the current version is\n  intended for correctness and readability.\n- Internal representation is a ``collections.OrderedDict`` used as an\n  insertion-ordered, recent-first structure: ``move_to_end`` places a key\n  at the end (most recent), and popping the first item evicts the oldest.\n- Entries are checked for expiration on lookup",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and the expiration behavior. Include all code without abbreviation."
+        }
+      ],
+      "temperature": 1.0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "seed": 12345
+    }
+  }
+]

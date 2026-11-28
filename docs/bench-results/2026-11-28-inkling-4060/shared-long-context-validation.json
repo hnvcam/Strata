@@ -1,0 +1,92 @@
+[
+  {
+    "expected": "K0173",
+    "correct": true,
+    "wall_s": 38.13439125699733,
+    "response": {
+      "id": "chatcmpl-b1d8b4eae14e49e4910e5d20",
+      "object": "chat.completion",
+      "created": 1795850607,
+      "model": "inkling-2-mini-sq-10",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "K0173"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5409,
+        "completion_tokens": 5,
+        "total_tokens": 5414,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 5409,
+        "prompt_ms": 37605.7,
+        "prompt_per_token_ms": 6.952,
+        "prompt_per_second": 143.8,
+        "predicted_n": 5,
+        "predicted_ms": 449.2,
+        "predicted_per_token_ms": 89.84,
+        "predicted_per_second": 11.1,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      }
+    }
+  },
+  {
+    "expected": "K0255",
+    "correct": true,
+    "wall_s": 1.5588057259992638,
+    "response": {
+      "id": "chatcmpl-86b1ad10819542db946767a4",
+      "object": "chat.completion",
+      "created": 1795850645,
+      "model": "inkling-2-mini-sq-10",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "K0255"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5430,
+        "completion_tokens": 5,
+        "total_tokens": 5435,
+        "prompt_tokens_details": {
+          "cached_tokens": 5413
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 5413,
+        "prompt_n": 17,
+        "prompt_ms": 1072.9,
+        "prompt_per_token_ms": 63.112,
+        "prompt_per_second": 15.8,
+        "predicted_n": 5,
+        "predicted_ms": 448.8,
+        "predicted_per_token_ms": 89.76,
+        "predicted_per_second": 11.1,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      }
+    }
+  }
+]

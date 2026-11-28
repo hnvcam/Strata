@@ -1,0 +1,116 @@
+{
+  "pid": 1062221,
+  "port": 1234,
+  "variant": "final-eight-workers-no-draft",
+  "owned_by_task": true,
+  "children": [
+    {
+      "pid": 1062260,
+      "threads": 13,
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-4af3555e-337b-abac-f887-4b6a34e8a698",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+      },
+      "command": "/home/hnvcam/Workplace/Strata/engine/inkling-0.1.70/strata-inkling --serve --native /media/hnvcam/AI/LLAMA_Models/Inkling-2-Mini-SQ-10.strata --gpu 0 --gpus 1 --chunk 2048 --max-context 131072 --parallel 1 --kv k8v8 --kv-offload auto --vram-reserve-mib 256 --draft off --cpu-threads 8 "
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "max_context": 131072,
+    "model": "inkling-2-mini-sq-10",
+    "family": "inkling2",
+    "images": false,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "v1/status": {
+    "service": "strata",
+    "model": "inkling-2-mini-sq-10",
+    "loaded": true,
+    "auto_load": true,
+    "structured_output": {
+      "formats": [
+        "json_object",
+        "json_schema"
+      ],
+      "method": "prompt_and_validate",
+      "constrained_decoding": false,
+      "stream_buffered": true
+    },
+    "engine": "strata-inkling-0.1.70",
+    "started": 1795850507,
+    "uptime_s": 241,
+    "cache_max_tokens": 131072,
+    "context": {
+      "native": 131072,
+      "max_positions": 131072
+    },
+    "concurrency": {
+      "serving": 1,
+      "requested": 1
+    },
+    "dialects": [
+      "/v1/chat/completions",
+      "/v1/messages",
+      "/v1/responses"
+    ],
+    "vision": {
+      "enabled": false,
+      "available": false,
+      "error": null
+    },
+    "image_generation": {
+      "enabled": false
+    },
+    "activity": {
+      "requests": 10,
+      "in_flight": 0,
+      "last_request_at": 1795850657
+    },
+    "last_timings": {
+      "cache_n": 0,
+      "prompt_n": 130,
+      "prompt_ms": 3409.1,
+      "prompt_per_token_ms": 26.224,
+      "prompt_per_second": 38.1,
+      "predicted_n": 12,
+      "predicted_ms": 714.6,
+      "predicted_per_token_ms": 59.55,
+      "predicted_per_second": 16.8,
+      "draft_n": 0,
+      "draft_n_accepted": 0,
+      "at": 1795850657
+    },
+    "vram": {
+      "elastic": false
+    },
+    "machine": {
+      "at": 1795850749,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 4060",
+        "used_mib": 7660.0,
+        "total_mib": 8188.0,
+        "util_pct": 0,
+        "temp_c": 41,
+        "power_w": null
+      },
+      "ram": {
+        "used_gib": 38.8,
+        "total_gib": 62.6
+      }
+    }
+  },
+  "gpu_query": [
+    "0, NVIDIA GeForce RTX 5070 Ti, GPU-228a7066-9aeb-f270-4f5a-2b65d5d0027e, 580.173.02, 16303 MiB, 9152 MiB, 250.00 W",
+    "1, NVIDIA GeForce RTX 4060, GPU-4af3555e-337b-abac-f887-4b6a34e8a698, 580.173.02, 8188 MiB, 7278 MiB, 115.00 W"
+  ],
+  "compute_apps": [
+    "946850, GPU-228a7066-9aeb-f270-4f5a-2b65d5d0027e, 9142 MiB",
+    "945283, GPU-4af3555e-337b-abac-f887-4b6a34e8a698, 990 MiB",
+    "945286, GPU-4af3555e-337b-abac-f887-4b6a34e8a698, 600 MiB",
+    "1062260, GPU-4af3555e-337b-abac-f887-4b6a34e8a698, 5648 MiB"
+  ],
+  "at_unix": 1795850749.385987
+}

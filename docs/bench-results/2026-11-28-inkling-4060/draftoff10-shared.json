@@ -1,0 +1,308 @@
+[
+  {
+    "started_at_unix": 1795849821.6329744,
+    "variant": "draftoff10-shared",
+    "round": 0,
+    "kind": "english",
+    "wall_s": 13.793065171998023,
+    "ttft_s": 3.2308026619975863,
+    "usage": {
+      "prompt_tokens": 60,
+      "completion_tokens": 192,
+      "total_tokens": 252,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 60,
+      "prompt_ms": 3201.2,
+      "prompt_per_token_ms": 53.353,
+      "prompt_per_second": 18.7,
+      "predicted_n": 192,
+      "predicted_ms": 10562.8,
+      "predicted_per_token_ms": 55.015,
+      "predicted_per_second": 18.2,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "5bcba1e315549a13d425f6bfc39cb50eeec635add6d6bf772a825fc77032460a",
+    "text": "# Practical Guide to Finding and Fixing a Slow Python Data-Processing Program\n\n## 1. Start with a measurement baseline\n\nBefore changing anything, establish what \"slow\" means.\n\n- Run the program on a representative dataset.\n- Record wall-clock time, peak memory, and throughput.\n- Identify the input size, output size, and expected result.\n- Check whether the program is CPU-bound, memory-bound, I/O-bound, or latency-bound.\n\nUse simple timing first:\n\n```python\nimport time\n\nstart = time.perf_counter()\nresult = process_data(input_data)\nelapsed = time.perf_counter() - start\n\nprint(f\"Elapsed: {elapsed:.2f}s\")\n```\n\nThen use a profiler to find where time is actually spent.\n\n## 2. Profile the program\n\n### 2.1",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+        }
+      ],
+      "temperature": 0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  {
+    "started_at_unix": 1795849835.4265866,
+    "variant": "draftoff10-shared",
+    "round": 0,
+    "kind": "vietnamese",
+    "wall_s": 11.601622308997321,
+    "ttft_s": 3.3918530880000617,
+    "usage": {
+      "prompt_tokens": 67,
+      "completion_tokens": 192,
+      "total_tokens": 259,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 67,
+      "prompt_ms": 3378.0,
+      "prompt_per_token_ms": 50.418,
+      "prompt_per_second": 19.8,
+      "predicted_n": 192,
+      "predicted_ms": 8209.3,
+      "predicted_per_token_ms": 42.757,
+      "predicted_per_second": 23.4,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "8b90b0803a261b48531ccf94d55d6c5a19f092ee5ef7e9d5a5d899e1bebe92b4",
+    "text": "# Hướng dẫn xây dựng ứng dụng ghi chú cá nhân (tìm kiếm, đồng bộ, sao lưu)\n\n## 1. Kiến trúc tổng thể\n- **Client (frontend)**: giao diện ghi chú, tìm kiếm, đồng bộ.\n- **Backend/API**: xử lý CRUD ghi chú, tìm kiếm, đồng bộ.\n- **Database**: lưu ghi chú và metadata.\n- **Storage/Backup**: lưu bản sao định kỳ.\n- **Sync service**: đồng bộ giữa các thiết bị/tài khoản.\n\n## 2. Định dạng dữ liệu\nMỗi ghi chú có thể dùng JSON:\n```json\n{\n  \"id\": \"note_123\",\n  \"title\": \"Ghi chú cá nhân\",\n  \"content\": \"Nội dung ghi chú\",\n  \"tags\": [\"công việc\", \"",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+        }
+      ],
+      "temperature": 0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  {
+    "started_at_unix": 1795849847.0294561,
+    "variant": "draftoff10-shared",
+    "round": 0,
+    "kind": "code",
+    "wall_s": 11.764826171001914,
+    "ttft_s": 3.4044586430027266,
+    "usage": {
+      "prompt_tokens": 62,
+      "completion_tokens": 192,
+      "total_tokens": 254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 3391.0,
+      "prompt_per_token_ms": 54.694,
+      "prompt_per_second": 18.3,
+      "predicted_n": 192,
+      "predicted_ms": 8359.8,
+      "predicted_per_token_ms": 43.541,
+      "predicted_per_second": 23.0,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "e0e53a4360c28a128255ac06020d9330187616d3123c833061054f3029798196",
+    "text": "Here is a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration.\n\n```python\n\"\"\"\nlru_cache.py\n\nA bounded, thread-safe LRU cache with TTL expiration.\n\nDesign:\n- Uses a single threading.Lock (not per-entry locks) to keep the\n  implementation simple and avoid lock-ordering issues.\n- The cache is bounded by max_size; when full, the least-recently-used\n  entry is evicted.\n- Each entry has a TTL (time-to-live). Entries are lazily expired:\n  on access, an entry is checked against its expiration time and removed\n  if expired. Expired entries are also removed during eviction.\n- Thread-safety: all operations (get, put, evict, clear) are performed\n  under the",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and the expiration behavior. Include all code without abbreviation."
+        }
+      ],
+      "temperature": 0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  {
+    "started_at_unix": 1795849858.7949102,
+    "variant": "draftoff10-shared",
+    "round": 1,
+    "kind": "english",
+    "wall_s": 13.355612560000736,
+    "ttft_s": 3.433933160999004,
+    "usage": {
+      "prompt_tokens": 60,
+      "completion_tokens": 192,
+      "total_tokens": 252,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 60,
+      "prompt_ms": 3398.3,
+      "prompt_per_token_ms": 56.638,
+      "prompt_per_second": 17.7,
+      "predicted_n": 192,
+      "predicted_ms": 9920.9,
+      "predicted_per_token_ms": 51.671,
+      "predicted_per_second": 19.4,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "799da6df49829909a3dc4c544577aea3fab9c6a4ad942ff6f4426c03b9430a4e",
+    "text": "# Practical Guide to Finding and Fixing a Slow Python Data-Processing Program\n\n## 1. Start with a measurement baseline\n\nBefore changing anything, establish what \"slow\" means.\n\n- Run the program on a representative dataset.\n- Record wall-clock time, peak memory, and throughput.\n- Identify the input size, output size, and expected result.\n- Check whether the program is CPU-bound, memory-bound, I/O-bound, or latency-bound.\n\nA useful baseline is:\n\n```python\nimport time\nimport tracemalloc\n\nstart = time.perf_counter()\ntracemalloc.start()\n\n# run your processing here\nresult = process_data(input_data)\n\nelapsed = time.perf_counter() - start\ncurrent, peak = tracemalloc.get_traced_memory()\ntracemalloc.stop()\n\nprint(f\"elapsed",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+        }
+      ],
+      "temperature": 0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  {
+    "started_at_unix": 1795849872.1514618,
+    "variant": "draftoff10-shared",
+    "round": 1,
+    "kind": "vietnamese",
+    "wall_s": 12.632764689002215,
+    "ttft_s": 3.4040574909995485,
+    "usage": {
+      "prompt_tokens": 67,
+      "completion_tokens": 192,
+      "total_tokens": 259,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 67,
+      "prompt_ms": 3391.2,
+      "prompt_per_token_ms": 50.615,
+      "prompt_per_second": 19.8,
+      "predicted_n": 192,
+      "predicted_ms": 9227.9,
+      "predicted_per_token_ms": 48.062,
+      "predicted_per_second": 20.8,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "25bf36867fcaa243050de4206b6a422017f9abf0b42de209c9718c8730a215b5",
+    "text": "Dưới đây là hướng dẫn chi tiết bằng tiếng Việt để xây dựng một ứng dụng ghi chú cá nhân với tìm kiếm, đồng bộ và sao lưu.\n\n## 1. Kiến trúc tổng thể\n\nỨng dụng nên tách thành các lớp rõ ràng:\n\n- **UI/Frontend**: hiển thị danh sách ghi chú, form tạo/sửa, ô tìm kiếm, trạng thái đồng bộ.\n- **Business logic**: quản lý ghi chú, tìm kiếm, validation, đồng bộ.\n- **Storage**: lưu dữ liệu cục bộ, ví dụ SQLite, IndexedDB, hoặc file JSON.\n- **Sync service**: đẩy/kéo dữ liệu với backend hoặc dịch vụ lưu trữ.\n- **Backup service**: tạo bản sao lưu định kỳ hoặc theo yêu cầu.\n\nMột kiến trúc đơn giản có thể gồm:\n\n```text\nUI (React/Vue/Flutter/Electron)",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+        }
+      ],
+      "temperature": 0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  {
+    "started_at_unix": 1795849884.7849152,
+    "variant": "draftoff10-shared",
+    "round": 1,
+    "kind": "code",
+    "wall_s": 13.27373876600177,
+    "ttft_s": 3.430200530001457,
+    "usage": {
+      "prompt_tokens": 62,
+      "completion_tokens": 192,
+      "total_tokens": 254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 3409.1,
+      "prompt_per_token_ms": 54.985,
+      "prompt_per_second": 18.2,
+      "predicted_n": 192,
+      "predicted_ms": 9843.0,
+      "predicted_per_token_ms": 51.266,
+      "predicted_per_second": 19.5,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "finish": "length",
+    "text_sha256": "3bbbc8838f4514c70eddcf77c90af67bf83796f0bdb083fb77d408e2270b02b4",
+    "text": "Here is a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration.\n\n```python\n\"\"\"\nlru_cache.py\n\nA bounded, thread-safe LRU cache with TTL expiration.\n\nDesign:\n- Uses a single threading.Lock (not per-entry locks) to keep the implementation simple and avoid lock-ordering issues.\n- The cache stores (value, expiry_timestamp) pairs.\n- On every access, expired entries are removed and the cache is re-checked for capacity.\n- LRU ordering is maintained by moving the most recently used entry to the end of an OrderedDict.\n- Thread safety is achieved by holding the lock for the entire get/set/delete operation.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Any, ",
+    "request": {
+      "model": "inkling-2-mini-sq-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and the expiration behavior. Include all code without abbreviation."
+        }
+      ],
+      "temperature": 0,
+      "reasoning_effort": "none",
+      "max_tokens": 192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  }
+]

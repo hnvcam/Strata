@@ -1,0 +1,51 @@
+{
+  "exe": "/home/hnvcam/Workplace/Strata/engine/inkling-0.1.70/strata-inkling",
+  "arch": "inkling2_loop",
+  "backend": "cuda",
+  "cwd": "/home/hnvcam/Workplace/Strata/engine/inkling-0.1.70",
+  "lib_dirs": [
+    "/home/hnvcam/Workplace/Strata/engine/inkling-0.1.70"
+  ],
+  "tokenizer": "/home/hnvcam/Workplace/Strata/engine/inkling-0.1.70/tokenizer",
+  "model_name": "inkling-2-mini-sq-10",
+  "gpu": "1",
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUDA_VISIBLE_DEVICES": "GPU-4af3555e-337b-abac-f887-4b6a34e8a698",
+    "STRATA_INK_DFLASH2": "/media/hnvcam/AI/LLAMA_Models/Inkling-2-Mini-DFlash2.safetensors"
+  },
+  "args": [
+    "--native",
+    "/media/hnvcam/AI/LLAMA_Models/Inkling-2-Mini-SQ-10.strata",
+    "--gpu",
+    "0",
+    "--gpus",
+    "1",
+    "--chunk",
+    "2048",
+    "--max-context",
+    "131072",
+    "--parallel",
+    "1",
+    "--kv",
+    "k8v8",
+    "--kv-offload",
+    "auto",
+    "--vram-reserve-mib",
+    "256",
+    "--draft",
+    "off",
+    "--cpu-threads",
+    "8"
+  ],
+  "parallel": 1,
+  "drafting": "off",
+  "reasoning_effort": "low",
+  "log": "/home/hnvcam/Workplace/Strata/strata-inkling2-sq10.log",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "host": "127.0.0.1",
+  "port": 1234,
+  "open_browser": false
+}

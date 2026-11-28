@@ -1049,7 +1049,7 @@ int main(int argc, char** argv) {
         } else if (a == "--vram-reserve-mib") {
             cfg.bopts.vram_reserve_mib = std::atoi(next().c_str());
         } else if (a == "--cpu-threads") {
-            cfg.bopts.cpu_threads = std::atoi(next().c_str());
+            cfg.bopts.threads = cfg.bopts.cpu_threads = std::atoi(next().c_str());
         } else if (a == "--gpu") {
             cfg.bopts.gpu_index = std::atoi(next().c_str());
         } else if (a == "--gpus" || a == "--devices") {

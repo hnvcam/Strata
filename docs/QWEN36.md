@@ -5,7 +5,7 @@ experts, 3B active, 256 experts, top-8) with Strata and want to know how picture
 chunk behave. For sizes and memory, see [MODELS.md](MODELS.md).
 
 Strata runs [Unsloth's GGUFs with the MTP layer](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF)
-(UD-Q4_K_XL, UD-Q6_K_XL, Q8_0) on its own engine path (`src/qwen35`; `strata` switches to it from the file's
+(UD-Q4_K_XL, UD-Q6_K_XL, Q8_0) on its own engine path (`engine/src/qwen35`; `strata` switches to it from the file's
 architecture). It runs on NVIDIA and AMD cards. The Intel Arc and Mac engines do not run it.
 
 ## Quick start
@@ -27,7 +27,7 @@ strata launch --family qwen36 --model ud-q4_k_xl --vision on --parallel 2
 
 The vision encoder is Unsloth's `mmproj-F16.gguf` (0.9 GB, pinned revision, SHA-256 checked by setup): a 27-layer ViT
 with a 2x2 merger, the same projector family as the Flash-Next models' (`qwen3vl_merger`; only its output width
-differs: 2048 here, 2560 there). Strata runs it with the same helper (`strata-vision`, llama.cpp's `mtmd`), so the
+differs: 2048 here, 2560 there). Strata runs it with the same helper (`strata-vision`), so the
 encoder choices are the Flash-Next ones ([Images](DETAILS.md#images-vision)).
 
 Pictures are on by default, by the same rule as for every model on NVIDIA and AMD cards:
@@ -251,33 +251,18 @@ KL against the 512 chunk on six real 1.5K to 3.2K-token documents (48 teacher-fo
 2048 4.2e-3, 4096 3.6e-3, top-1 agreement 44 to 48 of 48 rows. Greedy 64 tokens after those documents: the default chunk
 gives the base engine's text for 2 of 6, `--prefill 512` for 6 of 6.
 
-## Optional Q8 KV storage
+## Local fork profile and historical Q8 measurements
 
-The fork's shared `strata` executable runs both Flash-Next and Qwen3.6; no separate model executable is needed.
+The fork's shared `strata` executable runs both Flash-Next and Qwen3.6. The local
+[`strata-qwen36-ud-q4_k_xl.json`](../strata-qwen36-ud-q4_k_xl.json) profile and
+[`run-qwen36-ud-q4_k_xl.sh`](../run-qwen36-ud-q4_k_xl.sh) keep the user's 128K context,
+INT8 K/V, 2K prefill chunks, 13 workers plus the host, MTP 2 and greedy sampling.
+The launcher uses `terminal/serve/server.py` after the upstream source move.
 
-This fork's local RTX 5070 Ti profile is [`strata-qwen36-ud-q4_k_xl.json`](../strata-qwen36-ud-q4_k_xl.json),
-started by [`run-qwen36-ud-q4_k_xl.sh`](../run-qwen36-ud-q4_k_xl.sh). It serves both the web chat and API on
-`127.0.0.1:1234`: 131,072 context capacity, Q8 KV, 2K prefill chunks, 13 workers plus the host, MTP 2 and greedy
-sampling with penalties off. The `llama-cli/qwen3.6-35b-a3b.sh` launcher delegates to that same script.
-On i5-13500 / RTX 5070 Ti / 64 GB RAM it measured 78.8 and 83.6 decode TPS over ten short upstream prompts,
-in fresh processes, versus 95.9 and 99.7 at 8K Q8 capacity with the same settings. These are capacity tests,
-not decode after reading a full 128K history; [raw timings and validation](../bench/results/2026-10-20-qwen36-q8-kv/README.md)
-are retained. Client-supplied nonzero temperature or active penalties override these defaults and bypass
-Qwen3.6 MTP. The engine-wide default and the Flash-Next profile are unchanged.
-
-`--kv int8` stores both K and V in signed 8-bit groups of 64 values, with one FP16 scale per group. Without
-`--kv` (or with `--kv fp32`) this engine keeps its FP32 cache. Q8 covers the main attention layers and the MTP
-block, including batch slots, copied conversation prefixes and speculative windows. The recurrent GDN state
-stays FP32. Prefill gathers the compressed cache into the existing shared FP16 attention buffers; decode reads
-the compressed cache directly and accumulates in FP32. Quantization can change the generated text.
-
-For the local UD-Q4_K_XL file (10 main attention layers, one MTP layer, two KV heads, 256 values per head), the
-allocated K/V storage at 131,072 cells is 5.50 GiB in FP32 or 1.418 GiB in Q8. These counts include the scales;
-they exclude recurrent state, attention work buffers and model weights. Q8 retains the configured context.
-`--kv q4_0` and `--kv k8v4` are not supported by this engine path.
-
-The CUDA build needs `STRATA_MMQ_KQUANTS=ON` and `libstrata_kq.so` beside the executable for its K-quant MMQ
-prefill path. Q8 storage and MMQ prefill are separate settings. `q36_kv_parity` (with `STRATA_BUILD_TESTS=ON`)
-checks Q8 codes/scales, prefill reconstruction and causal attention against host references, including CUDA
-graphs and different batch sessions. Local model checks and measurements are in
-`bench/results/2026-10-20-qwen36-q8-kv/`.
+The November 28 integration uses upstream's Qwen3.6 INT8 K/V implementation and
+Strata's prompt kernels. The old fork's grouped Q8 implementation and its
+`libstrata_kq.so` MMQ library are superseded. Its saved capacity measurements,
+allocation counts and parity results describe the earlier implementation;
+they are not measurements of the merged engine. The complete records remain in
+[`2026-10-20-qwen36-q8-kv`](bench-results/2026-10-20-qwen36-q8-kv/README.md).
+No new model throughput or quality measurement was made for this integration.

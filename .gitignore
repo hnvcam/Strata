@@ -44,6 +44,7 @@ td.log
 /run-*.sh
 /terminal/strata-*.json
 /strata-*.json
+!/strata-iq4_xs.json
 /terminal/strata-*.log
 /strata-*.log
 # This fork's measured Qwen3.6 runtime profile and its shared launcher.

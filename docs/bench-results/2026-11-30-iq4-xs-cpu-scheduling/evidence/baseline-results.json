@@ -1,0 +1,547 @@
+{
+  "label": "baseline",
+  "variant": "baseline",
+  "config": {
+    "exe": "<STRATA_ROOT>/engine/strata",
+    "args": [
+      "--pack",
+      "<STRATA_DATA>/packs/ud-iq4_xs",
+      "--native",
+      "<STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "--ple-gguf",
+      "<STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+      "--expert-profile",
+      "<STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-profile.bin",
+      "--resident-experts",
+      "--resident-budget-gib",
+      "40",
+      "--expert-cache",
+      "auto",
+      "--prefill",
+      "4096",
+      "--spec",
+      "4",
+      "--mtp",
+      "<STRATA_DATA>/mtp/rt",
+      "--max-context",
+      "131072",
+      "--kv",
+      "int8",
+      "--vram-reserve-mib",
+      "700,1152",
+      "--pcie-frac",
+      "0.20",
+      "--spec-min-p",
+      "0.70",
+      "--expert-profile-save",
+      "<STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-profile.bin",
+      "--expert-profile-save-every",
+      "10",
+      "--suffix-draft",
+      "0"
+    ],
+    "cwd": "<STRATA_ROOT>",
+    "tokenizer": "<STRATA_DATA>/packs/ud-iq4_xs/tokenizer",
+    "model_name": "qwen3.8-flash-next-iq4_xs",
+    "log": "<STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-engine.log",
+    "lib_dirs": [
+      "/usr/local/cuda/bin",
+      "/usr/local/cuda/lib64"
+    ],
+    "port": 1236,
+    "draft_vocab": "full",
+    "gpu": [
+      1,
+      0
+    ],
+    "fit_max_tokens": true,
+    "gpus_asked": true,
+    "layer_split": 5,
+    "host": "127.0.0.1",
+    "env": {
+      "STRATA_ROUTE_TAIL_SKIP": "0",
+      "STRATA_DECODE_TIMING": "1"
+    }
+  },
+  "started_at": "2026-11-30T09:50:58+0700",
+  "protected_before": {
+    "<STRATA_ROOT>/strata-iq4_xs.json": "3ebe903c3c3786e5c833b0d755763b15a44d8ba4eda3822f01e91d550f4ae756",
+    "<STRATA_ROOT>/engine/strata": "97e1ef79fddf1def725c03f6539d69c112a9aabf8c205c4fd4b9e9fddf67571b",
+    "<STRATA_ROOT>/engine/profiles/expert-profile-iq4_xs.bin": "11e7b9cf8448d71c6e71a70659714a0915759a691e07825d2630a5cd1d2f8f38",
+    "<STRATA_DATA>/mtp/rt/draft_vocab.bin": "04e2cf36c8dbca2187a72a00956b204113e8a107478e8301c3982b6d960a29a2"
+  },
+  "profile_seed_sha256": "11e7b9cf8448d71c6e71a70659714a0915759a691e07825d2630a5cd1d2f8f38",
+  "runs": [
+    {
+      "label": "english-1",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-0bd654c086394ff09b7c312c",
+        "object": "chat.completion",
+        "created": 1796007135,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# The Definitive Guide to Optimizing Slow Python Data-Processing Programs\n\nPython is renowned for its readability and rapid development cycle, but it is not inherently fast. When processing large datasets, naive implementations can crawl. This guide provides a systematic, practical approach to diagnosing and fixing performance bottlenecks in Python data-processing pipelines.\n\nWe will cover:\n1.  **Profiling**: Identifying *where* the time is spent.\n2.  **Memory Allocation**: Reducing overhead and avoiding garbage collection pauses.\n3.  **File I/O**: Optimizing disk access.\n4.  **Parallelism**: Leveraging multiple cores.\n5.  **Complete Example**: A before-and-after case study.\n\n---\n\n## 1. Profiling: Don’t Guess, Measure\n\nThe first rule of optimization is: **Never optimize without profiling.** You might spend hours optimizing a loop that accounts for 1% of your runtime, while ignoring a function that accounts for 90%.\n\n### 1.1. Quick Profiling with `cProfile`\n\n`cProfile` is built into Python and provides a function-level breakdown of execution time.\n\n```python\nimport cProfile\nimport pstats\nimport io\n\ndef slow_function():\n    # Simulate work\n    return sum(i * i for i in range(1000000))\n\ndef main():\n    slow_function()\n\n# Profile the main function\nprofiler = cProfile.Profile()\nprofiler.enable()\nmain()\nprofiler.disable()\n\n# Print results sorted by cumulative time\nstream = io.StringIO()\nstats = pstats.Stats(profiler, stream=stream)\nstats.sort_stats('cumulative')\nstats.print_stats(10)  # Print top 10 functions\nprint(stream.getvalue())\n```\n\n**Key"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 55,
+          "completion_tokens": 384,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 55,
+          "prompt_ms": 2487.1,
+          "prompt_per_token_ms": 45.22,
+          "prompt_per_second": 22.1,
+          "predicted_n": 384,
+          "predicted_ms": 14754.0,
+          "predicted_per_token_ms": 38.422,
+          "predicted_per_second": 26.0,
+          "draft_n": 283,
+          "draft_n_accepted": 221
+        }
+      },
+      "wall_s": 17.285221610000008,
+      "engine_log": "strata serve: conversation cache: parked 153 tokens in 92.7 ms; parked=1 bytes=239251328 evictions=0 snapshot_bytes=239251328 reused_kv_bytes=0\nstrata decode timing: 163 windows, avg T 2.74, 2.36 tokens/window, 90.52 ms/window = adapt wait 7.64 + verify 72.22 (GPU-reach wait 3.52 + per-layer host 1.50 [plan 0.12 actq 0.12 jobs 18.74 CPU 39.70] + stage 0.09) + commit/emit 0.89 + draft 3.01 + adapt join 6.75 + other 0.00; per layer-window: CPU experts 6.90 (8.89 entries), VRAM hits 17.48, PCIe 0.97; 43.6 swaps/window\nstrata serve: prompt 55 tokens = 0 reused + 55 read in 2487 ms (22.1 tok/s), 384 generated in 14754 ms (26.0 tok/s), drafts accepted 221 of 283, 1 checkpoints\nstrata serve: decode expert cache hit rate: 66.3% (136748 hits / 206265 lookups); 7815 more read by the GPU over PCIe or from another GPU (3.7% of all 214080 routed)\nstrata serve: resident RAM: 37.98 GiB of experts in RAM, 6214 exchanged with the VRAM tier, 9631 blob reads from the file\nstrata serve: expert tiers: GPU 136748 hits this request; since the start RAM 102359 blobs, files 9631 blobs 24923.4 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 3980.6 MB from storage (13941 major faults) for 8839.7 MB of expert reads; page cache held 6108.6 MB at the read, not 2731.1 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 3891.1 ms in 4913 fetches; decode gate: cache room 0.19 of the experts, read-ahead used 68%, page cache held 65% of the decode's reads (EWMA), closed, closed in 235 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "fc0da9f0c147a4e97d70c65ebbb1acf0d5c8a82d870f06bc577e0ebaff384424"
+    },
+    {
+      "label": "code-1",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and expiration behavior. Include all code without abbreviation."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-bcb44b328c6042ffa9383ea1",
+        "object": "chat.completion",
+        "created": 1796007152,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nA bounded, thread-safe LRU cache with TTL expiration.\n\nThis module provides a generic LRU (Least Recently Used) cache that:\n- Has a maximum size (bounded)\n- Is thread-safe using locks\n- Supports TTL (Time-To-Live) expiration for entries\n- Uses type hints and comprehensive docstrings\n\nLock Strategy:\n--------------\nThe cache uses a single reentrant lock (threading.RLock) to protect all\ninternal state. This ensures that all operations (get, put, delete, clear)\nare atomic with respect to each other. The RLock is used instead of a\nregular Lock to allow reentrant calls if needed (e.g., if a callback\nwere to access the cache).\n\nExpiration Behavior:\n--------------------\nEach cached entry stores its expiration timestamp. When an entry is\naccessed via get(), if the current time exceeds the expiration time,\nthe entry is considered expired and is removed from the cache. The\nget() method returns None for expired entries. Expired entries are\nalso cleaned up lazily during get() operations. There is no background\nthread for proactive expiration; this keeps the implementation simple\nand avoids resource overhead. For applications requiring proactive\nexpiration, a separate cleanup thread or periodic task can be added.\n\nLRU Behavior:\n-------------\nThe cache uses an OrderedDict to maintain insertion/access order. When\nan item is accessed or updated, it is moved to the end of the order\n(most recently used). When the cache exceeds its maximum size, the\nleast recently used item (first in the order) is evicted.\n\"\"\"\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Any, Hashable, Optional, Tuple, TypeVar, Generic\n\n# Type variables for generic key and value types\nK = TypeVar('K', bound=Hash"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 384,
+          "total_tokens": 436,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 1826.9,
+          "prompt_per_token_ms": 35.133,
+          "prompt_per_second": 28.5,
+          "predicted_n": 384,
+          "predicted_ms": 12591.1,
+          "predicted_per_token_ms": 32.789,
+          "predicted_per_second": 30.5,
+          "draft_n": 275,
+          "draft_n_accepted": 207
+        }
+      },
+      "wall_s": 14.442042456000308,
+      "engine_log": "strata serve: conversation cache: parked 438 tokens in 93.5 ms; parked=2 bytes=482840144 evictions=0 snapshot_bytes=243588816 reused_kv_bytes=0\nstrata decode timing: 177 windows, avg T 2.55, 2.17 tokens/window, 71.14 ms/window = adapt wait 7.37 + verify 55.32 (GPU-reach wait 3.53 + per-layer host 0.91 [plan 0.10 actq 0.11 jobs 7.79 CPU 33.41] + stage 0.55) + commit/emit 0.85 + draft 3.07 + adapt join 4.53 + other 0.00; per layer-window: CPU experts 5.91 (7.31 entries), VRAM hits 17.40, PCIe 0.81; 36.4 swaps/window\nstrata serve: prompt 52 tokens = 0 reused + 52 read in 1827 ms (28.5 tok/s), 384 generated in 12591 ms (30.5 tok/s), drafts accepted 207 of 275, 1 checkpoints\nstrata serve: decode expert cache hit rate: 70.4% (147833 hits / 209960 lookups); 7000 more read by the GPU over PCIe or from another GPU (3.2% of all 216960 routed)\nstrata serve: resident RAM: 37.98 GiB of experts in RAM, 10469 exchanged with the VRAM tier, 13534 blob reads from the file\nstrata serve: expert tiers: GPU 147833 hits this request; since the start RAM 172928 blobs, files 13534 blobs 30956.0 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 1512.5 MB from storage (6885 major faults) for 6032.5 MB of expert reads; page cache held 5047.1 MB at the read, not 985.4 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 1712.6 ms in 2554 fetches; decode gate: cache room 0.18 of the experts, read-ahead used 68%, page cache held 83% of the decode's reads (EWMA), closed, closed in 426 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "5689a4f7d237dff5514c999b24f6780313a192ee0d4ef52a9dc024ef2cb36b7c"
+    },
+    {
+      "label": "vietnamese-1",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-50523370e6f64d4cab01bfcd",
+        "object": "chat.completion",
+        "created": 1796007167,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Hướng Dẫn Xây Dựng Ứng Dụng Ghi Chú Cá Nhân\n\n## 1. Tổng Quan Kiến Trúc\n\n### Kiến Trúc Tổng Thể\n```\n┌─────────────────────────────────────────────────────────┐\n│                    Client (Frontend)                     │\n│  ┌──────────┐  ┌──────────┐  ┌──────────────────────┐   │\n│  │  UI/UX   │  │ Search   │  │  Sync & Backup Mgr   │   │\n│  └────┬─────┘  └────┬─────┘  └──────────┬───────────┘   │\n│       │              │                   │               │\n│  ┌────▼──────────────▼───────────────────▼───────────┐   │\n│  │              Local Database (SQLite/IndexedDB)     │   │\n│  └────────────────────┬──────────────────────────────┘   │\n└───────────────────────┼──────────────────────────────────┘\n                        │ HTTPS/WebSocket\n┌───────────────────────▼──────────────────────────────────┐\n│                   Server (Backend)                        │\n│  ┌──────────┐  ┌──────────┐  ┌──────────────────────┐   │\n│  │  API     │  │ Auth     │  │  Sync Engine         │   │\n│  │  Gateway │  │ Service  │  │  (Conflict Resolution)│   │\n│  └────┬─────┘  └────┬─────┘  └──────────┬───────────┘   │\n│       │              │                   │               │\n│  ┌────▼────────"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 63,
+          "completion_tokens": 384,
+          "total_tokens": 447,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 63,
+          "prompt_ms": 2504.9,
+          "prompt_per_token_ms": 39.76,
+          "prompt_per_second": 25.2,
+          "predicted_n": 384,
+          "predicted_ms": 9977.4,
+          "predicted_per_token_ms": 25.983,
+          "predicted_per_second": 38.5,
+          "draft_n": 272,
+          "draft_n_accepted": 254
+        }
+      },
+      "wall_s": 12.520506765000391,
+      "engine_log": "strata serve: conversation cache: parked 435 tokens in 89.1 ms; parked=3 bytes=726367856 evictions=0 snapshot_bytes=243527712 reused_kv_bytes=0\nstrata decode timing: 130 windows, avg T 3.09, 2.95 tokens/window, 76.75 ms/window = adapt wait 6.31 + verify 61.25 (GPU-reach wait 3.68 + per-layer host 0.84 [plan 0.13 actq 0.13 jobs 14.39 CPU 32.68] + stage 0.12) + commit/emit 0.72 + draft 3.48 + adapt join 4.99 + other 0.00; per layer-window: CPU experts 5.75 (6.98 entries), VRAM hits 23.18, PCIe 0.74; 33.8 swaps/window\nstrata serve: prompt 63 tokens = 0 reused + 63 read in 2505 ms (25.2 tok/s), 384 generated in 9977 ms (38.5 tok/s), drafts accepted 254 of 272, 1 checkpoints\nstrata serve: decode expert cache hit rate: 76.9% (144657 hits / 188219 lookups); 4741 more read by the GPU over PCIe or from another GPU (2.5% of all 192960 routed)\nstrata serve: resident RAM: 37.98 GiB of experts in RAM, 13577 exchanged with the VRAM tier, 18946 blob reads from the file\nstrata serve: expert tiers: GPU 144657 hits this request; since the start RAM 226371 blobs, files 18946 blobs 38350.2 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 2372.7 MB from storage (5679 major faults) for 7394.3 MB of expert reads; page cache held 5946.7 MB at the read, not 1447.6 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 2496.9 ms in 4080 fetches; decode gate: cache room 0.18 of the experts, read-ahead used 68%, page cache held 79% of the decode's reads (EWMA), closed, closed in 572 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "14d8fa0231b44fd654005741b4348f8f5ebdad448469ab7085a1bbe525dd61be"
+    },
+    {
+      "label": "english-2",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-eac8306806554477b8488fcf",
+        "object": "chat.completion",
+        "created": 1796007179,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# The Definitive Guide to Optimizing Slow Python Data-Processing Programs\n\nPython is renowned for its readability and rapid development cycle, but it is not inherently fast. When processing large datasets, naive implementations can crawl. This guide provides a systematic, practical approach to diagnosing and fixing performance bottlenecks in Python data-processing pipelines.\n\nWe will cover:\n1.  **Profiling**: Identifying *where* the time is spent.\n2.  **Memory Allocation**: Reducing overhead and avoiding garbage collection pauses.\n3.  **File I/O**: Optimizing disk access.\n4.  **Parallelism**: Leveraging multi-core CPUs.\n5.  **A Complete Example**: Putting it all together.\n\n---\n\n## 1. Profiling: Don’t Guess, Measure\n\nThe golden rule of optimization is: **Never optimize without profiling.** Premature optimization is the root of all evil. You must identify the bottleneck before you fix it.\n\n### 1.1. The Built-in `cProfile`\n`cProfile` is a deterministic profiler that counts function calls and measures time. It is ideal for CPU-bound tasks.\n\n**Usage:**\n```bash\npython -m cProfile -o output.prof my_script.py\n```\n\n**Analyzing the Output:**\nUse `pstats` to sort and view results:\n```python\nimport pstats\np = pstats.Stats('output.prof')\np.sort_stats('cumulative').print_stats(10)\n```\n- **`tottime`**: Time spent in the function itself, excluding sub-calls.\n- **`cumtime`**: Time spent in the function and all sub-calls.\n- **Focus on `tottime`** to find the actual hotspots.\n\n### 1.2. Line Profiler: `line_profiler`"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 55,
+          "completion_tokens": 384,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 48
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 48,
+          "prompt_n": 7,
+          "prompt_ms": 356.8,
+          "prompt_per_token_ms": 50.971,
+          "prompt_per_second": 19.6,
+          "predicted_n": 384,
+          "predicted_ms": 15804.2,
+          "predicted_per_token_ms": 41.157,
+          "predicted_per_second": 24.3,
+          "draft_n": 253,
+          "draft_n_accepted": 207
+        }
+      },
+      "wall_s": 16.171436571000413,
+      "engine_log": "strata serve: conversation cache: parked 446 tokens in 87.9 ms; parked=3 bytes=726490096 evictions=0 snapshot_bytes=243711056 reused_kv_bytes=0\nstrata serve: conversation cache: restored 48 tokens (checkpoint) in 24.4 ms; parked=3 bytes=733212752\nstrata decode timing: 177 windows, avg T 2.43, 2.17 tokens/window, 89.29 ms/window = adapt wait 8.60 + verify 70.36 (GPU-reach wait 3.46 + per-layer host 1.02 [plan 0.11 actq 0.11 jobs 16.77 CPU 39.93] + stage 0.21) + commit/emit 0.70 + draft 2.96 + adapt join 6.67 + other 0.00; per layer-window: CPU experts 6.63 (8.29 entries), VRAM hits 15.04, PCIe 0.95; 39.6 swaps/window\nstrata serve: prompt 55 tokens = 48 reused + 7 read in 357 ms (19.6 tok/s), 384 generated in 15804 ms (24.3 tok/s), drafts accepted 207 of 253, 1 checkpoints\nstrata serve: decode expert cache hit rate: 64.5% (127781 hits / 198200 lookups); 8200 more read by the GPU over PCIe or from another GPU (4.0% of all 206400 routed)\nstrata serve: resident RAM: 37.98 GiB of experts in RAM, 18817 exchanged with the VRAM tier, 22996 blob reads from the file\nstrata serve: expert tiers: GPU 127781 hits this request; since the start RAM 295155 blobs, files 22996 blobs 44437.4 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 2014.2 MB from storage (21074 major faults) for 6087.1 MB of expert reads; page cache held 5044.9 MB at the read, not 1042.3 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 3145.7 ms in 3012 fetches; decode gate: cache room 0.18 of the experts, read-ahead used 68%, page cache held 79% of the decode's reads (EWMA), closed, closed in 751 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "5c121cd885a8bc778044af0f41a3925c315849d1cb3e6f71cc47f37eb2e116e9"
+    },
+    {
+      "label": "code-2",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and expiration behavior. Include all code without abbreviation."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-6b34f753e8a244d4a0f32fa1",
+        "object": "chat.completion",
+        "created": 1796007195,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nA bounded, thread-safe LRU cache with TTL (Time-To-Live) expiration.\n\nThis module provides a `LRUCache` class that combines Least Recently Used (LRU)\neviction policy with per-entry TTL expiration. The cache is thread-safe, using\na reentrant lock to protect all internal state.\n\nLock Strategy:\n--------------\nA single `threading.RLock` (reentrant lock) is used to protect all mutable\nstate within the cache. This includes:\n- The underlying OrderedDict that stores cache entries\n- The capacity and default TTL settings\n- Any internal counters or metadata\n\nThe RLock is chosen over a regular Lock because:\n1. It allows the same thread to acquire the lock multiple times without\n   deadlocking, which is useful if internal methods call each other.\n2. It simplifies the code by avoiding the need to track lock ownership.\n\nAll public methods acquire the lock before accessing or modifying shared state.\nThis ensures that concurrent reads and writes are properly serialized.\n\nExpiration Behavior:\n--------------------\nEach cache entry stores an expiration timestamp. When an entry is accessed\n(get or set), the cache checks whether the entry has expired:\n- If an entry has expired, it is treated as a cache miss. The expired entry\n  is removed from the cache before returning the default value.\n- Expired entries are not proactively cleaned up in the background; they are\n  lazily removed upon access. This avoids the overhead of a background thread\n  while ensuring that expired data is never returned.\n- When the cache is at capacity and a new entry is added, the least recently\n  used entry is evicted. If that entry has also expired, it is still evicted\n  (expired entries are effectively invisible).\n- The `clear()` method removes all entries regardless of"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 384,
+          "total_tokens": 436,
+          "prompt_tokens_details": {
+            "cached_tokens": 45
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 45,
+          "prompt_n": 7,
+          "prompt_ms": 334.7,
+          "prompt_per_token_ms": 47.814,
+          "prompt_per_second": 20.9,
+          "predicted_n": 384,
+          "predicted_ms": 11401.1,
+          "predicted_per_token_ms": 29.69,
+          "predicted_per_second": 33.7,
+          "draft_n": 252,
+          "draft_n_accepted": 197
+        }
+      },
+      "wall_s": 11.74038555900006,
+      "engine_log": "strata serve: conversation cache: parked 438 tokens in 106.5 ms; parked=3 bytes=726551200 evictions=0 snapshot_bytes=243588816 reused_kv_bytes=728448\nstrata serve: conversation cache: restored 45 tokens (checkpoint) in 27.6 ms; parked=3 bytes=733212788\nstrata decode timing: 187 windows, avg T 2.35, 2.05 tokens/window, 60.97 ms/window = adapt wait 7.02 + verify 46.48 (GPU-reach wait 3.49 + per-layer host 0.62 [plan 0.10 actq 0.10 jobs 4.59 CPU 28.01] + stage 0.42) + commit/emit 0.87 + draft 2.80 + adapt join 3.80 + other 0.00; per layer-window: CPU experts 4.96 (5.97 entries), VRAM hits 16.87, PCIe 0.63; 30.4 swaps/window\nstrata serve: prompt 52 tokens = 45 reused + 7 read in 335 ms (20.9 tok/s), 384 generated in 11401 ms (33.7 tok/s), drafts accepted 197 of 252, 1 checkpoints\nstrata serve: decode expert cache hit rate: 73.9% (151439 hits / 204992 lookups); 5728 more read by the GPU over PCIe or from another GPU (2.7% of all 210720 routed)\nstrata serve: resident RAM: 37.98 GiB of experts in RAM, 23150 exchanged with the VRAM tier, 25393 blob reads from the file\nstrata serve: expert tiers: GPU 151439 hits this request; since the start RAM 350009 blobs, files 25393 blobs 48018.2 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 752.8 MB from storage (3269 major faults) for 3580.8 MB of expert reads; page cache held 3100.4 MB at the read, not 480.4 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 878.6 ms in 1535 fetches; decode gate: cache room 0.18 of the experts, read-ahead used 68%, page cache held 79% of the decode's reads (EWMA), closed, closed in 940 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "1ad1f6b9befde7fda8417d75fca65285e6343837d0270d5ea07dd986e6cf1bc1"
+    },
+    {
+      "label": "vietnamese-2",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-80ec556e7dc441e095460e9e",
+        "object": "chat.completion",
+        "created": 1796007207,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Hướng Dẫn Xây Dựng Ứng Dụng Ghi Chú Cá Nhân\n\n## 1. Tổng Quan Kiến Trúc\n\n### Kiến trúc Tổng thể (High-Level Architecture)\n\n```\n┌─────────────────────────────────────────────────────────┐\n│                    Client (Mobile/Web)                   │\n│  ┌──────────┐  ┌──────────┐  ┌──────────────────────┐   │\n│  │   UI     │  │  Search  │  │  Sync & Backup Mgr   │   │\n│  └────┬─────┘  └────┬─────┘  └──────────┬───────────┘   │\n│       │              │                   │               │\n│  ┌────▼──────────────▼───────────────────▼───────────┐   │\n│  │              Local Database (SQLite/Realm)         │   │\n│  └────────────────────┬──────────────────────────────┘   │\n└───────────────────────┼──────────────────────────────────┘\n                        │ HTTPS / WebSocket\n┌───────────────────────▼──────────────────────────────────┐\n│                   API Gateway                            │\n└───────────────────────┬──────────────────────────────────┘\n                        │\n        ┌───────────────┼───────────────┐\n        ▼               ▼               ▼\n┌──────────────┐ ┌──────────────┐ ┌──────────────┐\n│  Auth Service│ │ Note Service │ │ Sync Service │\n└──────────────┘ └──────────────┘ └──────────────┘\n        │               │               │\n        ▼               ▼               ▼\n┌──────────────┐ "
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 63,
+          "completion_tokens": 384,
+          "total_tokens": 447,
+          "prompt_tokens_details": {
+            "cached_tokens": 56
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 56,
+          "prompt_n": 7,
+          "prompt_ms": 381.9,
+          "prompt_per_token_ms": 54.557,
+          "prompt_per_second": 18.3,
+          "predicted_n": 384,
+          "predicted_ms": 9312.0,
+          "predicted_per_token_ms": 24.25,
+          "predicted_per_second": 41.2,
+          "draft_n": 279,
+          "draft_n_accepted": 252
+        }
+      },
+      "wall_s": 9.696580007999728,
+      "engine_log": "strata serve: conversation cache: parked 435 tokens in 78.7 ms; parked=3 bytes=726367856 evictions=0 snapshot_bytes=243527712 reused_kv_bytes=671616\nstrata serve: conversation cache: restored 56 tokens (checkpoint) in 27.1 ms; parked=3 bytes=733212656\nstrata decode timing: 132 windows, avg T 3.11, 2.91 tokens/window, 70.55 ms/window = adapt wait 7.39 + verify 54.28 (GPU-reach wait 3.84 + per-layer host 0.45 [plan 0.12 actq 0.13 jobs 8.24 CPU 31.62] + stage 0.17) + commit/emit 0.78 + draft 3.41 + adapt join 4.68 + other 0.00; per layer-window: CPU experts 5.45 (6.61 entries), VRAM hits 23.82, PCIe 0.68; 33.2 swaps/window\nstrata serve: prompt 63 tokens = 56 reused + 7 read in 382 ms (18.3 tok/s), 384 generated in 9312 ms (41.2 tok/s), drafts accepted 252 of 279, 1 checkpoints\nstrata serve: decode expert cache hit rate: 78.3% (150937 hits / 192822 lookups); 4458 more read by the GPU over PCIe or from another GPU (2.3% of all 197280 routed)\nstrata serve: resident RAM: 37.98 GiB of experts in RAM, 26566 exchanged with the VRAM tier, 28298 blob reads from the file\nstrata serve: expert tiers: GPU 150937 hits this request; since the start RAM 392070 blobs, files 28298 blobs 52938.6 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 746.9 MB from storage (1600 major faults) for 4920.4 MB of expert reads; page cache held 4403.8 MB at the read, not 516.6 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 1149.7 ms in 1566 fetches; decode gate: cache room 0.17 of the experts, read-ahead used 68%, page cache held 89% of the decode's reads (EWMA), closed, closed in 1074 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd"
+    }
+  ],
+  "gpu_before": "0, NVIDIA GeForce RTX 5070 Ti, 2 MiB, 16303 MiB, 0 %, 16.25 W, 40, 1, 16\n1, NVIDIA GeForce RTX 4060, 2 MiB, 8188 MiB, 0 %, [N/A], 39, 1, 4\n",
+  "method": "Existing installed engine; original GPU order/split, context, Q2 MTP/full vocabulary, PCIe fraction, RAM budget and adaptive expert cache. Greedy, tail skip off, suffix lookup off for every arm. Independent profile copy per start; no production writes. Warmup excluded.",
+  "server_pid": 343779,
+  "load_s": 68.07440454399966,
+  "startup_log": "[strata] 2026-11-30 09:50:59 engine started: <STRATA_ROOT>/engine/strata --serve --pack <STRATA_DATA>/packs/ud-iq4_xs --native <STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf --ple-gguf <STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf --expert-profile <STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-profile.bin --resident-experts --resident-budget-gib 40 --expert-cache auto --prefill 4096 --spec 4 --mtp <STRATA_DATA>/mtp/rt --max-context 131072 --kv int8 --vram-reserve-mib 700,1152 --pcie-frac 0.20 --spec-min-p 0.70 --expert-profile-save <STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-profile.bin --expert-profile-save-every 10 --suffix-draft 0 --layer-split 5 --conversation-cache-mib 15872\nstrata: mixed-arch multi-GPU with sm_120: STRATA_SM120_PERF=0 (set STRATA_SM120_PERF=1 to override)\nstrata generate: memory guard: limit 62.6 GiB (source: meminfo), current 16.2 GiB, reclaimable cache credited 0.0 GiB; available 46.4 GiB (MemAvailable 46.4 GiB), floor 2560 MiB\nstrata generate: layer split across 2 GPUs: CUDA0, then CUDA1 (split 5)\nstrata generate: CPU expert kernels: AVX-2\nstrata generate: native pack: <STRATA_DATA>/packs/ud-iq4_xs experts (largest blob 3.48 MB), token embedding Q8_0 in mapped host memory (644 MiB, 0.8 s)\nstrata generate: layer split: CUDA0 loads the dense weights of layers 0-4 only\nstrata generate: 277 MiB of weights loaded from <STRATA_DATA>/packs/ud-iq4_xs in 0.2 s (948 canonical tensors skipped: served natively)\nstrata: STRATA_HC_Q8=1: 0.07 GiB of Q8_0 hyper-connection projections for the verify read\nstrata generate: 54 native projection matrices, 408.73 MiB of weights, in 1.1 s\nstrata generate: PLE direct read probe: 62831 rows/s (fine)\nstrata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)\nstrata generate: layer split: CUDA1 loads the dense weights of layers 5-47 only\nstrata: STRATA_HC_Q8=1: 0.56 GiB of Q8_0 hyper-connection projections for the verify read\nstrata generate: layer split: CUDA1 holds its weights; 10.52 GiB free (its session follows the split search)\nstrata generate: profile <STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-profile.bin: 24576 ranked pairs, built for 24576 slots\nstrata generate: PLE on, table 320001536 rows of <STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf\nstrata generate: layer split: CUDA1 holds its weights, session [5, 48) and the head; 8.30 GiB free\nstrata mtp: draft layer loaded (Q2_0 S2), 949 MiB of VRAM (experts 675, dense 111), files read in 0.47 s (1658 MiB/s)\nstrata generate: GPU 0: NVIDIA GeForce RTX 4060, compute capability 8.9\nstrata generate: experts via mmap (--mmap-experts; the GGUF shards in place, no experts.bin)\nstrata generate: the file tier reads through the file cache (45.1 GiB available, 40.0 GiB of it still to be taken by the RAM copy, 15.4 GiB of experts read from the files: the file cache can keep the ones that come back; the cache holds 27% of the read set, direct reads 2.68 GB/s, cached-path reads 1.33 GB/s (2.02x): the file cache stays)\nstrata generate: file tier (Linux defaults, the GGUF read in place): page-cached experts computed from the mapping (STRATA_COLD_OVERLAP=4), io prefetch with whole-blob preads on 8 I/O threads, the decode's read-ahead only while the page cache has room for it and it pays (STRATA_IO_PF_GATE=1); off: STRATA_COLD_OVERLAP=0, STRATA_IO_PREFETCH=0, STRATA_IO_PF_GATE=0\nstrata generate: GPU host-callback thread started before host-core pinning\nstrata generate: CPU pool tasks/phase: 30 (automatic), participating threads: 10\nstrata generate: CPU pool: 9 workers by default (14 physical cores, 20 logical processors; bounded by the performance cores and half of the efficiency cores)\nstrata generate: 9 pool workers on logical processors 2,4,6,8,10,12,13,14,15, the host thread on 0 (draining too) (--host-core first)\nstrata generate: CPU workers on logical processors 2,4,6,8,10,12,13,14,15 (9 workers, one per physical core; host on 0)\nstrata aux cpus: threads that are neither pool workers nor the host go to CPUs 1,16,17,18,19 (off at start; a request's aux_cpus=1 turns it on)\nstrata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 1619 ms (STRATA_PREFILL_WARM=0 skips)\nstrata generate: expert cache auto: 6.34 GiB free, 700 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 2396 slots\nstrata generate: expert cache 2126 slots, 5.40 GiB of VRAM; policy is\nstrata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,\n                 so a reply can differ slightly from a run without the cache (same quality:\n                 bench/results/2026-09-27-cache-parity).\n                 PROFILE, ranked by routing frequency, no eviction.\nstrata generate: the profile fill asks for 256 pairs ahead (STRATA_FILL_AHEAD)\nstrata generate: pre-filled 2126 of 2126 slots from the profile in 3.1 s (1877 MB/s); slot 0 verified\nstrata generate: layer split, CUDA1: 7.15 GiB free of 15.47, room for experts 5.20 GiB\nstrata generate: layer split: CUDA1 runs layers 5-47, expert cache 2335 slots (5.19 GiB), 2335 of its 22016 profiled pairs; slot 0 verified\nstrata generate: layer split: CUDA0 runs layers 0-4\nstrata generate: routing-aware prefetch on (the next layer's router, file tier)\nstrata generate: R4 hit path ON - resident experts are computed on the GPU\nstrata generate: 9 expert-pool workers + the host thread\nstrata generate: expert pool: static row slices on\nstrata generate: L3 prefetch off (needs the RAM copy, AVX2, one GPU and BF16 routers)\nstrata generate: session is up (engine 0.1.70)\nstrata generate: token graph hit path: 4461 resident experts, decided on the device\nprefill: the CPU share is ON by default for prompt chunks up to 3072 tokens (the idle CPU takes some of the experts the GPU would stream; answers can differ slightly from 0.1.40.3, mean KL ~0.004 below 1024 tokens, ~0.011 at 1-3K). STRATA_PREFILL_CPU_SHARE=0 turns it off, STRATA_PREFILL_CPU_SHARE_MAX=1024 keeps the old limit.\nstrata: prompt kernels: chunks of 3072 tokens or more run 48 of 48 layers on the fused kernels; shorter chunks run 48 on the staged fused entry.\nFileExpertSource: --resident-budget-gib 40.00 exceeds available RAM (42.23 GiB minus 4 GiB headroom and a 0.25 GiB margin): 37.98 GiB\nFileExpertSource: RAM budget 37.98 GiB: 15263 of the 44.83 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files\nFileExpertSource: allocating 37.98 GiB page-locked cache complement\nFileExpertSource: 1.28 GiB really free for a 37.98 GiB page-locked complement; the model files' cached pages were released: 18.74 GiB free\nFileExpertSource: the rest comes from reclaimed cache of other files: page-locking it in steps, as far as the RAM allows (#1250)\nFileExpertSource: copied cache complement through layer 8/48 (8.23 GiB, 7 s)\nFileExpertSource: copied cache complement through layer 16/48 (15.96 GiB, 13 s)\nFileExpertSource: copied cache complement through layer 24/48 (21.60 GiB, 17 s)\nFileExpertSource: copied cache complement through layer 32/48 (27.37 GiB, 24 s)\nFileExpertSource: copied cache complement through layer 40/48 (32.64 GiB, 28 s)\nFileExpertSource: copied cache complement through layer 48/48 (37.98 GiB, 30 s)\nFileExpertSource: mapped pinned cache complement ready: resident 37.98 GiB, pinned 37.98 GiB in 42 s; 37.98 GiB page-locked after taking the pages in steps; \nFileExpertSource: the split stages lend 1695 slots to the prompt path: 1695 keep their experts in RAM too (4.01 GiB)\nFileExpertSource: 2335 verified additional-GPU experts remain on the mmap fallback\nstrata generate: #4870 mid-coverage expert cache (4461 of 24576 slots, 18.2%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92\nstrata generate: resident RAM mode: 37.98 GiB of experts in RAM (page-locked), 2126 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)\nstrata generate: the file tier reads through the file cache (re-checked with the RAM copy built (37.98 GiB): 14.4 GiB available, 0.0 GiB of it still to be taken by the RAM copy, 17.5 GiB of experts read from the files: the file cache can keep the ones that come back)\nstrata serve: layer split of two cards: the CPU prefill share is armed by default, as on one card (STRATA_SPLIT_CPU_SHARE=0 turns it off)\nstrata serve: the prompt path borrows 788 CUDA0 cache slots (2.01 GiB)\nstrata serve:   CUDA1 prompt path borrows 907 of its 2335 slots (2.01 GiB)\nstrata serve: lend sizing: the prompt path borrows 1695 slots (ring 96 slots at chunk 4096), 1695 of them keep their experts in RAM too\nstrata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 1 in 160 ms (STRATA_PREFILL_WARM=0 skips)\nstrata hc: CUDA1: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)\nstrata verify: window up to 4 tokens, 76.1 MiB of device buffers\nstrata serve: layer split: layers 0-4 (CUDA0), 5-47 (CUDA1), one hand-off per window\nstrata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)\nstrata verify: window up to 4 tokens, 76.1 MiB of device buffers\nstrata mtp: draft head over 248320 tokens (497.3 MiB)\nstrata serve: adaptive overlap: off: not on a layer split\nstrata serve: 788 MiB of VRAM free with everything loaded\nstrata serve: after the expert cache was written 956 MiB were free; 168 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 168 MiB of it for the rest\nstrata serve: CUDA1: 1294 MiB of VRAM free with everything loaded\n",
+  "warmup": {
+    "label": "warmup",
+    "request": {
+      "model": "qwen3.8-flash-next-iq4_xs",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Explain the difference between RAM and SSD storage in a personal computer."
+        }
+      ],
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "seed": 1234,
+      "max_tokens": 128,
+      "reasoning_effort": "none",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stream": false
+    },
+    "response": {
+      "id": "chatcmpl-5ad8208d79664bc0814eea17",
+      "object": "chat.completion",
+      "created": 1796007126,
+      "model": "qwen3.8-flash-next-iq4_xs",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "To understand the difference between **RAM** (Random Access Memory) and **SSD** (Solid State Drive) storage, it helps to think of your computer like a human brain or a workspace.\n\n### 🧠 The Analogy: Your Desk vs. Your Filing Cabinet\n\n*   **RAM is like your desk surface.**\n    *   It’s where you put the documents you are **actively working on** right now.\n    *   It’s extremely fast to access, but it’s limited in size.\n    *   When you leave the office (turn off the computer), everything on the desk is cleared"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 128,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 26,
+        "prompt_ms": 2207.9,
+        "prompt_per_token_ms": 84.919,
+        "prompt_per_second": 11.8,
+        "predicted_n": 128,
+        "predicted_ms": 6574.7,
+        "predicted_per_token_ms": 51.365,
+        "predicted_per_second": 19.5,
+        "draft_n": 90,
+        "draft_n_accepted": 76
+      }
+    },
+    "wall_s": 8.835890395000206,
+    "engine_log": "strata verify: capturing the 4-token window (788 MiB of VRAM free)\nstrata verify: captured the 4-token window (upload no error, sync no error) in 40.3 ms\nstrata verify: capturing the 4-token window (1294 MiB of VRAM free)\nstrata verify: captured the 4-token window (upload no error, sync no error) in 33.9 ms\nstrata verify: capturing the 3-token window (786 MiB of VRAM free)\nstrata verify: captured the 3-token window (upload no error, sync no error) in 2.8 ms\nstrata verify: capturing the 3-token window (1286 MiB of VRAM free)\nstrata verify: captured the 3-token window (upload no error, sync no error) in 10.4 ms\nstrata verify: capturing the 2-token window (784 MiB of VRAM free)\nstrata verify: captured the 2-token window (upload no error, sync no error) in 2.5 ms\nstrata verify: capturing the 2-token window (1276 MiB of VRAM free)\nstrata verify: captured the 2-token window (upload no error, sync no error) in 11.2 ms\nstrata verify: capturing the 1-token window (782 MiB of VRAM free)\nstrata verify: captured the 1-token window (upload no error, sync no error) in 2.8 ms\nstrata verify: capturing the 1-token window (1266 MiB of VRAM free)\nstrata verify: captured the 1-token window (upload no error, sync no error) in 9.2 ms\nstrata decode timing: 52 windows, avg T 2.73, 2.46 tokens/window, 126.44 ms/window = adapt wait 8.72 + verify 102.14 (GPU-reach wait 3.44 + per-layer host 3.19 [plan 0.13 actq 0.12 jobs 43.84 CPU 44.35] + stage 0.03) + commit/emit 0.82 + draft 3.48 + adapt join 11.27 + other 0.00; per layer-window: CPU experts 7.67 (9.87 entries), VRAM hits 16.36, PCIe 1.05; 64.0 swaps/window\nstrata serve: prompt 26 tokens = 0 reused + 26 read in 2208 ms (11.8 tok/s), 128 generated in 6575 ms (19.5 tok/s), drafts accepted 76 of 90, 1 checkpoints\nstrata serve: decode expert cache hit rate: 62.4% (40840 hits / 65478 lookups); 2682 more read by the GPU over PCIe or from another GPU (3.9% of all 68160 routed)\nstrata serve: resident RAM: 37.98 GiB of experts in RAM, 1701 exchanged with the VRAM tier, 3647 blob reads from the file\nstrata serve: expert tiers: GPU 40840 hits this request; since the start RAM 27513 blobs, files 3647 blobs 16083.7 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 81688.0 MB from storage (47215 major faults) for 16083.7 MB of expert reads; page cache held 31557.2 MB at the read, not 25304.4 MB; io prefetch: 158 read ahead (23516.8 MB by pread), 111 used, 47 unused, 20 skipped (cached), 0 dropped; decode waited 16200.4 ms in 8300 fetches; decode gate: cache room 0.19 of the experts, read-ahead used 68%, page cache held 54% of the decode's reads (EWMA), closed, closed in 58 windows so far, 1 flips; read ahead 375.4 MB, 263.5 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+    "choices_sha256": "db3fa8ea74ba4bb8ffe378d27ca717ae06ea1acf80f75eac8f83b6eaa5a18871"
+  },
+  "gpu_loaded": "0, NVIDIA GeForce RTX 5070 Ti, 14586 MiB, 16303 MiB, 86 %, 85.22 W, 53, 4, 16\n1, NVIDIA GeForce RTX 4060, 7026 MiB, 8188 MiB, 8 %, [N/A], 52, 3, 4\n",
+  "status": "complete",
+  "protected_after": {
+    "<STRATA_ROOT>/strata-iq4_xs.json": "3ebe903c3c3786e5c833b0d755763b15a44d8ba4eda3822f01e91d550f4ae756",
+    "<STRATA_ROOT>/engine/strata": "97e1ef79fddf1def725c03f6539d69c112a9aabf8c205c4fd4b9e9fddf67571b",
+    "<STRATA_ROOT>/engine/profiles/expert-profile-iq4_xs.bin": "11e7b9cf8448d71c6e71a70659714a0915759a691e07825d2630a5cd1d2f8f38",
+    "<STRATA_DATA>/mtp/rt/draft_vocab.bin": "04e2cf36c8dbca2187a72a00956b204113e8a107478e8301c3982b6d960a29a2"
+  },
+  "production_unchanged": true,
+  "gpu_after": "0, NVIDIA GeForce RTX 5070 Ti, 2 MiB, 16303 MiB, 0 %, 24.45 W, 46, 4, 16\n1, NVIDIA GeForce RTX 4060, 2 MiB, 8188 MiB, 0 %, [N/A], 50, 1, 4\n",
+  "finished_at": "2026-11-30T09:53:43+0700"
+}

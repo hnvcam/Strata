@@ -1,0 +1,612 @@
+{
+  "label": "baseline-confirm",
+  "variant": "baseline",
+  "config": {
+    "exe": "<STRATA_ROOT>/engine/strata",
+    "args": [
+      "--pack",
+      "<STRATA_DATA>/packs/ud-iq4_xs",
+      "--native",
+      "<STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "--ple-gguf",
+      "<STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+      "--expert-profile",
+      "<STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-confirm-profile.bin",
+      "--resident-experts",
+      "--resident-budget-gib",
+      "40",
+      "--expert-cache",
+      "auto",
+      "--prefill",
+      "4096",
+      "--spec",
+      "4",
+      "--mtp",
+      "<STRATA_DATA>/mtp/rt",
+      "--max-context",
+      "131072",
+      "--kv",
+      "int8",
+      "--vram-reserve-mib",
+      "700,1152",
+      "--pcie-frac",
+      "0.20",
+      "--spec-min-p",
+      "0.70",
+      "--expert-profile-save",
+      "<STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-confirm-profile.bin",
+      "--expert-profile-save-every",
+      "10",
+      "--suffix-draft",
+      "0"
+    ],
+    "cwd": "<STRATA_ROOT>",
+    "tokenizer": "<STRATA_DATA>/packs/ud-iq4_xs/tokenizer",
+    "model_name": "qwen3.8-flash-next-iq4_xs",
+    "log": "<STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-confirm-engine.log",
+    "lib_dirs": [
+      "/usr/local/cuda/bin",
+      "/usr/local/cuda/lib64"
+    ],
+    "port": 1236,
+    "draft_vocab": "full",
+    "gpu": [
+      1,
+      0
+    ],
+    "fit_max_tokens": true,
+    "gpus_asked": true,
+    "layer_split": 5,
+    "host": "127.0.0.1",
+    "env": {
+      "STRATA_ROUTE_TAIL_SKIP": "0",
+      "STRATA_DECODE_TIMING": "1"
+    }
+  },
+  "started_at": "2026-11-30T10:04:20+0700",
+  "protected_before": {
+    "<STRATA_ROOT>/strata-iq4_xs.json": "3ebe903c3c3786e5c833b0d755763b15a44d8ba4eda3822f01e91d550f4ae756",
+    "<STRATA_ROOT>/engine/strata": "97e1ef79fddf1def725c03f6539d69c112a9aabf8c205c4fd4b9e9fddf67571b",
+    "<STRATA_ROOT>/engine/profiles/expert-profile-iq4_xs.bin": "11e7b9cf8448d71c6e71a70659714a0915759a691e07825d2630a5cd1d2f8f38",
+    "<STRATA_DATA>/mtp/rt/draft_vocab.bin": "04e2cf36c8dbca2187a72a00956b204113e8a107478e8301c3982b6d960a29a2"
+  },
+  "profile_seed_sha256": "11e7b9cf8448d71c6e71a70659714a0915759a691e07825d2630a5cd1d2f8f38",
+  "runs": [
+    {
+      "label": "english-1",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-83e423cbff5840d8ae1d2cb0",
+        "object": "chat.completion",
+        "created": 1796007922,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# The Definitive Guide to Optimizing Slow Python Data-Processing Programs\n\nPython is the lingua franca of data science, but its interpreted nature and Global Interpreter Lock (GIL) can lead to performance bottlenecks. This guide provides a systematic, practical approach to diagnosing and fixing slow Python data-processing programs.\n\n---\n\n## Phase 1: Diagnosis – Profiling Your Code\n\n**Never optimize without profiling.** Guessing where the bottleneck is leads to wasted effort. Use the right tool for the right job.\n\n### 1.1 Quick Profiling with `cProfile`\n\n`cProfile` is built into Python and provides function-level timing.\n\n```python\nimport cProfile\nimport pstats\nimport io\n\ndef slow_function():\n    # Simulate work\n    total = 0\n    for i in range(10_000_000):\n        total += i\n    return total\n\ndef main():\n    result = slow_function()\n    return result\n\n# Profile the main function\nprofiler = cProfile.Profile()\nprofiler.enable()\nmain()\nprofiler.disable()\n\n# Print results sorted by cumulative time\nstream = io.StringIO()\nstats = pstats.Stats(profiler, stream=stream)\nstats.sort_stats('cumulative')\nstats.print_stats(10)  # Top 10 functions\nprint(stream.getvalue())\n```\n\n**Key Metrics:**\n- **`tottime`**: Time spent in the function itself (excluding sub-calls).\n- **`cumtime`**: Time spent in the function plus all sub-calls.\n- **`ncalls`**: Number of calls.\n\n**Interpretation:**\n- If `tottime` is high for a single function → CPU-bound loop.\n- If `cumtime` is high but `"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 55,
+          "completion_tokens": 384,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 55,
+          "prompt_ms": 2340.4,
+          "prompt_per_token_ms": 42.553,
+          "prompt_per_second": 23.5,
+          "predicted_n": 384,
+          "predicted_ms": 13793.8,
+          "predicted_per_token_ms": 35.921,
+          "predicted_per_second": 27.8,
+          "draft_n": 281,
+          "draft_n_accepted": 232
+        }
+      },
+      "wall_s": 16.1723050720002,
+      "engine_log": "strata serve: conversation cache: parked 153 tokens in 89.2 ms; parked=1 bytes=239251328 evictions=0 snapshot_bytes=239251328 reused_kv_bytes=0\nstrata decode timing: 152 windows, avg T 2.85, 2.53 tokens/window, 90.75 ms/window = adapt wait 7.63 + verify 72.78 (GPU-reach wait 3.59 + per-layer host 1.36 [plan 0.11 actq 0.13 jobs 15.81 CPU 43.09] + stage 0.04) + commit/emit 0.84 + draft 3.20 + adapt join 6.29 + other 0.00; per layer-window: CPU experts 7.41 (9.45 entries), VRAM hits 17.90, PCIe 1.10; 44.2 swaps/window\nstrata serve: prompt 55 tokens = 0 reused + 55 read in 2340 ms (23.5 tok/s), 384 generated in 13794 ms (27.8 tok/s), drafts accepted 232 of 281, 1 checkpoints\nstrata serve: decode expert cache hit rate: 65.4% (130566 hits / 199533 lookups); 8307 more read by the GPU over PCIe or from another GPU (4.0% of all 207840 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 5890 exchanged with the VRAM tier, 7375 blob reads from the file\nstrata serve: expert tiers: GPU 130566 hits this request; since the start RAM 104608 blobs, files 7375 blobs 20470.1 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 3231.8 MB from storage (9654 major faults) for 6094.1 MB of expert reads; page cache held 3861.2 MB at the read, not 2232.9 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 3083.2 ms in 4071 fetches; decode gate: cache room 0.16 of the experts, read-ahead used 66%, page cache held 68% of the decode's reads (EWMA), closed, closed in 227 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "07e899f30c979b7f02756255b79d455fe19bd217e23bb14543cec0a117d31b82"
+    },
+    {
+      "label": "code-1",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and expiration behavior. Include all code without abbreviation."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-6a14c872439c4088bfddc77c",
+        "object": "chat.completion",
+        "created": 1796007938,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nA bounded, thread-safe LRU cache with TTL expiration.\n\nThis module provides a `LRUCache` class that implements a Least Recently Used (LRU)\ncache with a maximum size and time-to-live (TTL) for each entry. The cache is\nthread-safe, allowing concurrent access from multiple threads.\n\nLock Strategy:\n--------------\nThe cache uses a single `threading.RLock` (reentrant lock) to protect all internal\nstate. This ensures that all operations (get, put, delete, clear, etc.) are atomic\nwith respect to other threads. The RLock is used instead of a regular Lock to allow\nthe same thread to acquire the lock multiple times if needed (e.g., if a method\ncalls another method that also acquires the lock).\n\nExpiration Behavior:\n--------------------\nEach cache entry stores its expiration time (a float representing seconds since\nepoch). When an entry is accessed via `get`, if it has expired, it is removed from\nthe cache and treated as a cache miss. Expired entries are also cleaned up lazily\nduring `get` and `put` operations. There is no background thread for cleanup;\nexpiration is handled on-access. This approach minimizes overhead and avoids\ncomplexity associated with background threads.\n\nThe LRU eviction policy removes the least recently used entry when the cache\nexceeds its maximum size. \"Recently used\" is determined by the order of access\n(get or put).\n\"\"\"\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Any, Hashable, Optional, Tuple\n\n\nclass LRUCache:\n    \"\"\"\n    A bounded, thread-safe LRU cache with TTL expiration.\n\n    Parameters\n    ----------\n    max_size : int\n        The maximum number of entries the cache can hold. Must be positive.\n"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 384,
+          "total_tokens": 436,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 1726.7,
+          "prompt_per_token_ms": 33.206,
+          "prompt_per_second": 30.1,
+          "predicted_n": 384,
+          "predicted_ms": 12161.3,
+          "predicted_per_token_ms": 31.67,
+          "predicted_per_second": 31.6,
+          "draft_n": 281,
+          "draft_n_accepted": 225
+        }
+      },
+      "wall_s": 13.909213816000374,
+      "engine_log": "strata serve: conversation cache: parked 438 tokens in 92.0 ms; parked=2 bytes=482840144 evictions=0 snapshot_bytes=243588816 reused_kv_bytes=0\nstrata decode timing: 159 windows, avg T 2.77, 2.42 tokens/window, 76.49 ms/window = adapt wait 7.35 + verify 59.98 (GPU-reach wait 3.74 + per-layer host 0.65 [plan 0.11 actq 0.12 jobs 9.30 CPU 36.70] + stage 0.01) + commit/emit 0.94 + draft 3.16 + adapt join 5.05 + other 0.00; per layer-window: CPU experts 6.30 (8.11 entries), VRAM hits 18.62, PCIe 0.91; 39.3 swaps/window\nstrata serve: prompt 52 tokens = 0 reused + 52 read in 1727 ms (30.1 tok/s), 384 generated in 12161 ms (31.6 tok/s), drafts accepted 225 of 281, 1 checkpoints\nstrata serve: decode expert cache hit rate: 69.7% (142127 hits / 204053 lookups); 7147 more read by the GPU over PCIe or from another GPU (3.4% of all 211200 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 9965 exchanged with the VRAM tier, 10407 blob reads from the file\nstrata serve: expert tiers: GPU 142127 hits this request; since the start RAM 173822 blobs, files 10407 blobs 24931.5 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 1442.3 MB from storage (5303 major faults) for 4461.5 MB of expert reads; page cache held 3637.1 MB at the read, not 824.3 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 1736.0 ms in 2097 fetches; decode gate: cache room 0.16 of the experts, read-ahead used 66%, page cache held 73% of the decode's reads (EWMA), closed, closed in 400 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "af0429d7106492814838a96de8cc35480a74a36e52ca106c03894fbc1c9ec7d4"
+    },
+    {
+      "label": "vietnamese-1",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-53ba67a87cfd4e07bb2eef45",
+        "object": "chat.completion",
+        "created": 1796007952,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Hướng Dẫn Xây Dựng Ứng Dụng Ghi Chú Cá Nhân\n\n## 1. Tổng Quan Kiến Trúc\n\n### Kiến trúc Tổng thể (High-Level Architecture)\n\n```\n┌─────────────────────────────────────────────────────────┐\n│                    Client (Mobile/Web)                   │\n│  ┌──────────┐  ┌──────────┐  ┌──────────────────────┐   │\n│  │   UI     │  │  Search  │  │  Sync & Backup Mgr   │   │\n│  └────┬─────┘  └────┬─────┘  └──────────┬───────────┘   │\n│       │              │                   │               │\n│  ┌────▼──────────────▼───────────────────▼───────────┐   │\n│  │              Local Database (SQLite/Realm)         │   │\n│  └────────────────────┬──────────────────────────────┘   │\n└───────────────────────┼──────────────────────────────────┘\n                        │ HTTPS / WebSocket\n┌───────────────────────▼──────────────────────────────────┐\n│                   API Gateway                            │\n└───────────────────────┬──────────────────────────────────┘\n                        │\n        ┌───────────────┼───────────────┐\n        ▼               ▼               ▼\n┌──────────────┐ ┌──────────────┐ ┌──────────────┐\n│  Auth Service│ │ Note Service │ │ Sync Service │\n└──────────────┘ └──────────────┘ └──────────────┘\n        │               │               │\n        ▼               ▼               ▼\n┌──────────────┐ "
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 63,
+          "completion_tokens": 384,
+          "total_tokens": 447,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 63,
+          "prompt_ms": 2538.9,
+          "prompt_per_token_ms": 40.3,
+          "prompt_per_second": 24.8,
+          "predicted_n": 384,
+          "predicted_ms": 9408.9,
+          "predicted_per_token_ms": 24.502,
+          "predicted_per_second": 40.8,
+          "draft_n": 285,
+          "draft_n_accepted": 255
+        }
+      },
+      "wall_s": 11.981469306999315,
+      "engine_log": "strata serve: conversation cache: parked 435 tokens in 88.4 ms; parked=3 bytes=726367856 evictions=0 snapshot_bytes=243527712 reused_kv_bytes=0\nstrata decode timing: 129 windows, avg T 3.21, 2.98 tokens/window, 72.94 ms/window = adapt wait 6.26 + verify 58.31 (GPU-reach wait 3.76 + per-layer host 0.91 [plan 0.12 actq 0.14 jobs 12.20 CPU 31.92] + stage 0.01) + commit/emit 0.92 + draft 3.44 + adapt join 4.01 + other 0.00; per layer-window: CPU experts 5.52 (6.75 entries), VRAM hits 24.62, PCIe 0.70; 32.4 swaps/window\nstrata serve: prompt 63 tokens = 0 reused + 63 read in 2539 ms (24.8 tok/s), 384 generated in 9409 ms (40.8 tok/s), drafts accepted 255 of 285, 1 checkpoints\nstrata serve: decode expert cache hit rate: 78.5% (152462 hits / 194257 lookups); 4463 more read by the GPU over PCIe or from another GPU (2.2% of all 198720 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 12861 exchanged with the VRAM tier, 14553 blob reads from the file\nstrata serve: expert tiers: GPU 152462 hits this request; since the start RAM 225967 blobs, files 14553 blobs 30907.5 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 1524.7 MB from storage (3861 major faults) for 5976.0 MB of expert reads; page cache held 4948.6 MB at the read, not 1027.4 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 2223.9 ms in 2742 fetches; decode gate: cache room 0.15 of the experts, read-ahead used 66%, page cache held 82% of the decode's reads (EWMA), closed, closed in 545 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd"
+    },
+    {
+      "label": "english-2",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a detailed practical guide to finding and fixing a slow Python data-processing program. Include profiling, memory allocation, file I/O, parallelism, and a complete example. Continue until you have covered each topic thoroughly."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-adc31ffea24745e7b426d122",
+        "object": "chat.completion",
+        "created": 1796007964,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# The Definitive Guide to Optimizing Slow Python Data-Processing Programs\n\nPython is renowned for its readability and rapid development cycle, but it is not inherently fast. When processing large datasets, naive implementations can crawl to a halt. This guide provides a systematic, practical approach to diagnosing and fixing performance bottlenecks in Python data-processing pipelines.\n\nWe will cover:\n1.  **Profiling**: Identifying *where* the time is spent.\n2.  **Memory Allocation**: Reducing overhead and avoiding garbage collection pauses.\n3.  **File I/O**: Optimizing disk access patterns.\n4.  **Parallelism**: Leveraging multi-core CPUs.\n5.  **Complete Example**: A before-and-after case study.\n\n---\n\n## Part 1: Profiling – Don’t Guess, Measure\n\nPremature optimization is the root of all evil. Before changing code, you must identify the bottleneck. Python offers several tools for this.\n\n### 1.1. `cProfile` – The Standard Profiler\n`cProfile` is built into Python and provides function-level timing. It is ideal for finding which functions consume the most CPU time.\n\n**Usage:**\n```bash\npython -m cProfile -s cumulative my_script.py\n```\n\n**Key Metrics:**\n-   **tottime**: Time spent in the function itself, excluding sub-calls.\n-   **cumtime**: Time spent in the function plus all sub-calls.\n-   **calls**: Number of times the function was called.\n\n**Interpreting Results:**\n-   If `tottime` is high for a specific function, optimize that function’s logic.\n-   If `cumtime` is high but `tottime` is low, the bottleneck is in a called function.\n-   Look for functions with high `calls`"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 55,
+          "completion_tokens": 384,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 48
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 48,
+          "prompt_n": 7,
+          "prompt_ms": 337.7,
+          "prompt_per_token_ms": 48.243,
+          "prompt_per_second": 20.7,
+          "predicted_n": 384,
+          "predicted_ms": 13013.9,
+          "predicted_per_token_ms": 33.89,
+          "predicted_per_second": 29.5,
+          "draft_n": 274,
+          "draft_n_accepted": 221
+        }
+      },
+      "wall_s": 13.353942147000453,
+      "engine_log": "strata serve: conversation cache: parked 446 tokens in 93.8 ms; parked=3 bytes=726490096 evictions=0 snapshot_bytes=243711056 reused_kv_bytes=0\nstrata serve: conversation cache: restored 48 tokens (checkpoint) in 21.9 ms; parked=3 bytes=733212752\nstrata decode timing: 163 windows, avg T 2.68, 2.36 tokens/window, 79.84 ms/window = adapt wait 7.90 + verify 61.93 (GPU-reach wait 3.66 + per-layer host 0.46 [plan 0.10 actq 0.12 jobs 7.33 CPU 40.63] + stage 0.08) + commit/emit 0.96 + draft 3.08 + adapt join 5.96 + other 0.00; per layer-window: CPU experts 7.18 (9.14 entries), VRAM hits 16.57, PCIe 1.08; 41.5 swaps/window\nstrata serve: prompt 55 tokens = 48 reused + 7 read in 338 ms (20.7 tok/s), 384 generated in 13014 ms (29.5 tok/s), drafts accepted 221 of 274, 1 checkpoints\nstrata serve: decode expert cache hit rate: 64.4% (129609 hits / 201126 lookups); 8634 more read by the GPU over PCIe or from another GPU (4.1% of all 209760 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 17580 exchanged with the VRAM tier, 17796 blob reads from the file\nstrata serve: expert tiers: GPU 129609 hits this request; since the start RAM 295480 blobs, files 17796 blobs 35597.3 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 1118.3 MB from storage (3476 major faults) for 4689.8 MB of expert reads; page cache held 3939.3 MB at the read, not 750.5 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 1244.0 ms in 2297 fetches; decode gate: cache room 0.15 of the experts, read-ahead used 66%, page cache held 78% of the decode's reads (EWMA), closed, closed in 710 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "604754f6c13af6d3c209f14ea5e894a712c75d7c4279c1fd6e19764b20f11997"
+    },
+    {
+      "label": "code-2",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a complete Python module implementing a bounded, thread-safe LRU cache with TTL expiration, type hints, docstrings and tests. Explain the lock strategy and expiration behavior. Include all code without abbreviation."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-7c2a31304fce4fa482a563d0",
+        "object": "chat.completion",
+        "created": 1796007977,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nA bounded, thread-safe LRU cache with TTL expiration.\n\nThis module provides a generic LRU (Least Recently Used) cache that:\n- Has a maximum size (bounded)\n- Is thread-safe using locks\n- Supports TTL (Time-To-Live) expiration for entries\n- Uses type hints and comprehensive docstrings\n\nLock Strategy:\n--------------\nThe cache uses a single reentrant lock (threading.RLock) to protect all\ninternal state. This ensures that all operations (get, put, delete, clear)\nare atomic with respect to each other. The RLock is used instead of a\nregular Lock to allow the same thread to acquire the lock multiple times\nif needed (e.g., if internal methods call each other).\n\nExpiration Behavior:\n--------------------\nEach cache entry stores an expiration timestamp. When an entry is accessed\nvia get(), if the current time exceeds the expiration time, the entry is\nconsidered expired and is removed from the cache. Expired entries are also\ncleaned up lazily during get() operations. There is no background thread\nfor cleanup; expiration is handled on-access. This approach minimizes\noverhead and avoids the complexity of background threads.\n\nThe cache uses an OrderedDict to maintain LRU order. When an item is\naccessed or inserted, it is moved to the end of the OrderedDict (most\nrecently used). When the cache exceeds its maximum size, the least\nrecently used item (the first item in the OrderedDict) is evicted.\n\"\"\"\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Any, Hashable, Optional, Tuple, TypeVar, Generic\n\n# Type variables for generic key and value types\nK = TypeVar('K', bound=Hashable)\nV = TypeVar('V')\n\n\nclass CacheEntry(Generic[V"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 384,
+          "total_tokens": 436,
+          "prompt_tokens_details": {
+            "cached_tokens": 45
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 45,
+          "prompt_n": 7,
+          "prompt_ms": 340.3,
+          "prompt_per_token_ms": 48.614,
+          "prompt_per_second": 20.6,
+          "predicted_n": 384,
+          "predicted_ms": 11366.8,
+          "predicted_per_token_ms": 29.601,
+          "predicted_per_second": 33.8,
+          "draft_n": 261,
+          "draft_n_accepted": 213
+        }
+      },
+      "wall_s": 11.709745865000514,
+      "engine_log": "strata serve: conversation cache: parked 438 tokens in 78.7 ms; parked=3 bytes=726551200 evictions=0 snapshot_bytes=243588816 reused_kv_bytes=728448\nstrata serve: conversation cache: restored 45 tokens (checkpoint) in 21.4 ms; parked=3 bytes=733212788\nstrata decode timing: 171 windows, avg T 2.53, 2.25 tokens/window, 66.47 ms/window = adapt wait 7.58 + verify 50.82 (GPU-reach wait 3.59 + per-layer host 0.48 [plan 0.09 actq 0.10 jobs 4.87 CPU 32.00] + stage 0.34) + commit/emit 0.84 + draft 2.88 + adapt join 4.34 + other 0.00; per layer-window: CPU experts 5.69 (7.12 entries), VRAM hits 17.34, PCIe 0.78; 35.1 swaps/window\nstrata serve: prompt 52 tokens = 45 reused + 7 read in 340 ms (20.6 tok/s), 384 generated in 11367 ms (33.8 tok/s), drafts accepted 213 of 261, 1 checkpoints\nstrata serve: decode expert cache hit rate: 70.9% (142305 hits / 200769 lookups); 6591 more read by the GPU over PCIe or from another GPU (3.2% of all 207360 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 21961 exchanged with the VRAM tier, 19930 blob reads from the file\nstrata serve: expert tiers: GPU 142305 hits this request; since the start RAM 353965 blobs, files 19930 blobs 38531.9 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 674.0 MB from storage (2201 major faults) for 2934.6 MB of expert reads; page cache held 2479.2 MB at the read, not 455.5 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 885.1 ms in 1530 fetches; decode gate: cache room 0.15 of the experts, read-ahead used 66%, page cache held 76% of the decode's reads (EWMA), closed, closed in 883 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "30cf5b67cef5104e60b1226c479cc7a6626a47d0a931096aa8862a429b7ea904"
+    },
+    {
+      "label": "vietnamese-2",
+      "request": {
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hãy viết một hướng dẫn chi tiết bằng tiếng Việt về cách xây dựng một ứng dụng ghi chú cá nhân có tìm kiếm, đồng bộ và sao lưu. Giải thích kiến trúc, định dạng dữ liệu, xử lý lỗi và đưa ví dụ cụ thể."
+          }
+        ],
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0,
+        "seed": 1234,
+        "max_tokens": 384,
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "stream": false
+      },
+      "response": {
+        "id": "chatcmpl-45e27b734a5a40cdb0f6e72e",
+        "object": "chat.completion",
+        "created": 1796007989,
+        "model": "qwen3.8-flash-next-iq4_xs",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Hướng Dẫn Xây Dựng Ứng Dụng Ghi Chú Cá Nhân\n\n## 1. Tổng Quan Kiến Trúc\n\n### Kiến trúc Tổng thể (High-Level Architecture)\n\n```\n┌─────────────────────────────────────────────────────────┐\n│                    Client (Mobile/Web)                   │\n│  ┌──────────┐  ┌──────────┐  ┌──────────────────────┐   │\n│  │   UI     │  │  Search  │  │  Sync & Backup Mgr   │   │\n│  └────┬─────┘  └────┬─────┘  └──────────┬───────────┘   │\n│       │              │                   │               │\n│  ┌────▼──────────────▼───────────────────▼───────────┐   │\n│  │              Local Database (SQLite/Realm)         │   │\n│  └────────────────────┬──────────────────────────────┘   │\n└───────────────────────┼──────────────────────────────────┘\n                        │ HTTPS / WebSocket\n┌───────────────────────▼──────────────────────────────────┐\n│                   API Gateway                            │\n└───────────────────────┬──────────────────────────────────┘\n                        │\n        ┌───────────────┼───────────────┐\n        ▼               ▼               ▼\n┌──────────────┐ ┌──────────────┐ ┌──────────────┐\n│  Auth Service│ │ Note Service │ │ Sync Service │\n└──────────────┘ └──────────────┘ └──────────────┘\n        │               │               │\n        ▼               ▼               ▼\n┌──────────────┐ "
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 63,
+          "completion_tokens": 384,
+          "total_tokens": 447,
+          "prompt_tokens_details": {
+            "cached_tokens": 56
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 56,
+          "prompt_n": 7,
+          "prompt_ms": 313.5,
+          "prompt_per_token_ms": 44.786,
+          "prompt_per_second": 22.3,
+          "predicted_n": 384,
+          "predicted_ms": 8268.7,
+          "predicted_per_token_ms": 21.533,
+          "predicted_per_second": 46.4,
+          "draft_n": 279,
+          "draft_n_accepted": 252
+        }
+      },
+      "wall_s": 8.584301971000059,
+      "engine_log": "strata serve: conversation cache: parked 435 tokens in 78.4 ms; parked=3 bytes=726367856 evictions=0 snapshot_bytes=243527712 reused_kv_bytes=671616\nstrata serve: conversation cache: restored 56 tokens (checkpoint) in 21.9 ms; parked=3 bytes=733212656\nstrata decode timing: 132 windows, avg T 3.11, 2.91 tokens/window, 62.64 ms/window = adapt wait 7.32 + verify 47.61 (GPU-reach wait 3.82 + per-layer host 0.19 [plan 0.10 actq 0.13 jobs 3.61 CPU 29.77] + stage 0.04) + commit/emit 0.85 + draft 3.30 + adapt join 3.55 + other 0.00; per layer-window: CPU experts 5.34 (6.46 entries), VRAM hits 23.98, PCIe 0.67; 32.3 swaps/window\nstrata serve: prompt 63 tokens = 56 reused + 7 read in 313 ms (22.3 tok/s), 384 generated in 8269 ms (46.4 tok/s), drafts accepted 252 of 279, 1 checkpoints\nstrata serve: decode expert cache hit rate: 78.8% (151964 hits / 192877 lookups); 4403 more read by the GPU over PCIe or from another GPU (2.2% of all 197280 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 25223 exchanged with the VRAM tier, 21893 blob reads from the file\nstrata serve: expert tiers: GPU 151964 hits this request; since the start RAM 395946 blobs, files 21893 blobs 41942.0 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 361.7 MB from storage (728 major faults) for 3410.1 MB of expert reads; page cache held 3163.6 MB at the read, not 246.4 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 488.3 ms in 985 fetches; decode gate: cache room 0.15 of the experts, read-ahead used 66%, page cache held 83% of the decode's reads (EWMA), closed, closed in 1017 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+      "choices_sha256": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd"
+    }
+  ],
+  "gpu_before": "0, NVIDIA GeForce RTX 5070 Ti, 2 MiB, 16303 MiB, 0 %, 17.50 W, 41, 1, 16\n1, NVIDIA GeForce RTX 4060, 2 MiB, 8188 MiB, 0 %, [N/A], 41, 1, 4\n",
+  "method": "Existing installed engine; original GPU order/split, context, Q2 MTP/full vocabulary, PCIe fraction, RAM budget and adaptive expert cache. Greedy, tail skip off, suffix lookup off for every arm. Independent profile copy per start; no production writes. Warmup excluded.",
+  "server_pid": 384527,
+  "load_s": 54.03529448399968,
+  "startup_log": "[strata] 2026-11-30 10:04:20 engine started: <STRATA_ROOT>/engine/strata --serve --pack <STRATA_DATA>/packs/ud-iq4_xs --native <STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf --ple-gguf <STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf --expert-profile <STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-confirm-profile.bin --resident-experts --resident-budget-gib 40 --expert-cache auto --prefill 4096 --spec 4 --mtp <STRATA_DATA>/mtp/rt --max-context 131072 --kv int8 --vram-reserve-mib 700,1152 --pcie-frac 0.20 --spec-min-p 0.70 --expert-profile-save <STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-confirm-profile.bin --expert-profile-save-every 10 --suffix-draft 0 --layer-split 5 --conversation-cache-mib 15872\nstrata: mixed-arch multi-GPU with sm_120: STRATA_SM120_PERF=0 (set STRATA_SM120_PERF=1 to override)\nstrata generate: memory guard: limit 62.6 GiB (source: meminfo), current 8.7 GiB, reclaimable cache credited 0.0 GiB; available 53.9 GiB (MemAvailable 53.9 GiB), floor 2560 MiB\nstrata generate: layer split across 2 GPUs: CUDA0, then CUDA1 (split 5)\nstrata generate: CPU expert kernels: AVX-2\nstrata generate: native pack: <STRATA_DATA>/packs/ud-iq4_xs experts (largest blob 3.48 MB), token embedding Q8_0 in mapped host memory (644 MiB, 0.7 s)\nstrata generate: layer split: CUDA0 loads the dense weights of layers 0-4 only\nstrata generate: 277 MiB of weights loaded from <STRATA_DATA>/packs/ud-iq4_xs in 0.2 s (948 canonical tensors skipped: served natively)\nstrata: STRATA_HC_Q8=1: 0.07 GiB of Q8_0 hyper-connection projections for the verify read\nstrata generate: 54 native projection matrices, 408.73 MiB of weights, in 1.0 s\nstrata generate: PLE direct read probe: 148105 rows/s (fine)\nstrata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)\nstrata generate: layer split: CUDA1 loads the dense weights of layers 5-47 only\nstrata: STRATA_HC_Q8=1: 0.56 GiB of Q8_0 hyper-connection projections for the verify read\nstrata generate: layer split: CUDA1 holds its weights; 10.52 GiB free (its session follows the split search)\nstrata generate: profile <STRATA_ROOT>/docs/bench-results/2026-11-30-iq4-xs-cpu-scheduling/baseline-confirm-profile.bin: 24576 ranked pairs, built for 24576 slots\nstrata generate: PLE on, table 320001536 rows of <STRATA_DATA>/models/UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf\nstrata generate: layer split: CUDA1 holds its weights, session [5, 48) and the head; 8.30 GiB free\nstrata mtp: draft layer loaded (Q2_0 S2), 949 MiB of VRAM (experts 675, dense 111), files read in 0.43 s (1834 MiB/s)\nstrata generate: GPU 0: NVIDIA GeForce RTX 4060, compute capability 8.9\nstrata generate: experts via mmap (--mmap-experts; the GGUF shards in place, no experts.bin)\nstrata generate: the file tier reads through the file cache (52.6 GiB available, 40.0 GiB of it still to be taken by the RAM copy, 15.4 GiB of experts read from the files: the file cache can keep the ones that come back)\nstrata generate: file tier (Linux defaults, the GGUF read in place): page-cached experts computed from the mapping (STRATA_COLD_OVERLAP=4), io prefetch with whole-blob preads on 8 I/O threads, the decode's read-ahead only while the page cache has room for it and it pays (STRATA_IO_PF_GATE=1); off: STRATA_COLD_OVERLAP=0, STRATA_IO_PREFETCH=0, STRATA_IO_PF_GATE=0\nstrata generate: GPU host-callback thread started before host-core pinning\nstrata generate: CPU pool tasks/phase: 30 (automatic), participating threads: 10\nstrata generate: CPU pool: 9 workers by default (14 physical cores, 20 logical processors; bounded by the performance cores and half of the efficiency cores)\nstrata generate: 9 pool workers on logical processors 2,4,6,8,10,12,13,14,15, the host thread on 0 (draining too) (--host-core first)\nstrata generate: CPU workers on logical processors 2,4,6,8,10,12,13,14,15 (9 workers, one per physical core; host on 0)\nstrata aux cpus: threads that are neither pool workers nor the host go to CPUs 1,16,17,18,19 (off at start; a request's aux_cpus=1 turns it on)\nstrata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 1482 ms (STRATA_PREFILL_WARM=0 skips)\nstrata generate: expert cache auto: 6.34 GiB free, 700 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 2396 slots\nstrata generate: expert cache 2126 slots, 5.40 GiB of VRAM; policy is\nstrata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,\n                 so a reply can differ slightly from a run without the cache (same quality:\n                 bench/results/2026-09-27-cache-parity).\n                 PROFILE, ranked by routing frequency, no eviction.\nstrata generate: the profile fill asks for 256 pairs ahead (STRATA_FILL_AHEAD)\nstrata generate: pre-filled 2126 of 2126 slots from the profile in 2.8 s (2077 MB/s); slot 0 verified\nstrata generate: layer split, CUDA1: 7.15 GiB free of 15.47, room for experts 5.20 GiB\nstrata generate: layer split: CUDA1 runs layers 5-47, expert cache 2335 slots (5.19 GiB), 2335 of its 22016 profiled pairs; slot 0 verified\nstrata generate: layer split: CUDA0 runs layers 0-4\nstrata generate: routing-aware prefetch on (the next layer's router, file tier)\nstrata generate: R4 hit path ON - resident experts are computed on the GPU\nstrata generate: 9 expert-pool workers + the host thread\nstrata generate: expert pool: static row slices on\nstrata generate: L3 prefetch off (needs the RAM copy, AVX2, one GPU and BF16 routers)\nstrata generate: session is up (engine 0.1.70)\nstrata generate: token graph hit path: 4461 resident experts, decided on the device\nprefill: the CPU share is ON by default for prompt chunks up to 3072 tokens (the idle CPU takes some of the experts the GPU would stream; answers can differ slightly from 0.1.40.3, mean KL ~0.004 below 1024 tokens, ~0.011 at 1-3K). STRATA_PREFILL_CPU_SHARE=0 turns it off, STRATA_PREFILL_CPU_SHARE_MAX=1024 keeps the old limit.\nstrata: prompt kernels: chunks of 3072 tokens or more run 48 of 48 layers on the fused kernels; shorter chunks run 48 on the staged fused entry.\nFileExpertSource: RAM budget 40.00 GiB: 16166 of the 44.83 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files\nFileExpertSource: allocating 40.00 GiB page-locked cache complement\nFileExpertSource: 27.73 GiB really free for a 40.00 GiB page-locked complement; the model files' cached pages were released: 50.57 GiB free\nFileExpertSource: copied cache complement through layer 8/48 (5.79 GiB, 3 s)\nFileExpertSource: copied cache complement through layer 16/48 (12.92 GiB, 6 s)\nFileExpertSource: copied cache complement through layer 24/48 (21.30 GiB, 12 s)\nFileExpertSource: copied cache complement through layer 32/48 (28.61 GiB, 17 s)\nFileExpertSource: copied cache complement through layer 40/48 (35.47 GiB, 20 s)\nFileExpertSource: copied cache complement through layer 48/48 (40.00 GiB, 22 s)\nFileExpertSource: mapped pinned cache complement ready: resident 40.00 GiB, pinned 40.00 GiB in 33 s; page-locked and mapped\nFileExpertSource: the split stages lend 1695 slots to the prompt path: 1695 keep their experts in RAM too (4.01 GiB)\nFileExpertSource: 2335 verified additional-GPU experts remain on the mmap fallback\nstrata generate: #4870 mid-coverage expert cache (4461 of 24576 slots, 18.2%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92\nstrata generate: resident RAM mode: 40.00 GiB of experts in RAM (page-locked), 2126 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)\nstrata generate: the file tier reads through the file cache (re-checked with the RAM copy built (40.00 GiB): 9.2 GiB available, 0.0 GiB of it still to be taken by the RAM copy, 15.4 GiB of experts read from the files: the file cache can keep the ones that come back)\nstrata serve: layer split of two cards: the CPU prefill share is armed by default, as on one card (STRATA_SPLIT_CPU_SHARE=0 turns it off)\nstrata serve: the prompt path borrows 788 CUDA0 cache slots (2.01 GiB)\nstrata serve:   CUDA1 prompt path borrows 907 of its 2335 slots (2.01 GiB)\nstrata serve: lend sizing: the prompt path borrows 1695 slots (ring 96 slots at chunk 4096), 1695 of them keep their experts in RAM too\nstrata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 1 in 122 ms (STRATA_PREFILL_WARM=0 skips)\nstrata hc: CUDA1: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)\nstrata verify: window up to 4 tokens, 76.1 MiB of device buffers\nstrata serve: layer split: layers 0-4 (CUDA0), 5-47 (CUDA1), one hand-off per window\nstrata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)\nstrata verify: window up to 4 tokens, 76.1 MiB of device buffers\nstrata mtp: draft head over 248320 tokens (497.3 MiB)\nstrata serve: adaptive overlap: off: not on a layer split\nstrata serve: 784 MiB of VRAM free with everything loaded\nstrata serve: after the expert cache was written 956 MiB were free; 172 MiB were taken since (priced: 0 MiB of draft head and buffers + 256 MiB for the rest), 172 MiB of it for the rest\nstrata serve: CUDA1: 1290 MiB of VRAM free with everything loaded\n",
+  "warmup": {
+    "label": "warmup",
+    "request": {
+      "model": "qwen3.8-flash-next-iq4_xs",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Explain the difference between RAM and SSD storage in a personal computer."
+        }
+      ],
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "seed": 1234,
+      "max_tokens": 128,
+      "reasoning_effort": "none",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stream": false
+    },
+    "response": {
+      "id": "chatcmpl-e4d2815748d64919b3f6f5e5",
+      "object": "chat.completion",
+      "created": 1796007914,
+      "model": "qwen3.8-flash-next-iq4_xs",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "To understand the difference between **RAM** (Random Access Memory) and **SSD** (Solid State Drive) storage, it helps to think of your computer like a human brain or a workspace.\n\n### 🧠 The Analogy: Your Desk vs. Your Filing Cabinet\n\n*   **RAM is like your desk surface.**\n    *   It’s where you put the documents you are **actively working on** right now.\n    *   It’s extremely fast to access.\n    *   It’s limited in size (you can’t fit everything on your desk).\n    *   When you leave the office"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 128,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 26,
+        "prompt_ms": 1434.8,
+        "prompt_per_token_ms": 55.185,
+        "prompt_per_second": 18.1,
+        "predicted_n": 128,
+        "predicted_ms": 6560.0,
+        "predicted_per_token_ms": 51.25,
+        "predicted_per_second": 19.5,
+        "draft_n": 88,
+        "draft_n_accepted": 73
+      }
+    },
+    "wall_s": 7.999477496000509,
+    "engine_log": "strata verify: capturing the 4-token window (784 MiB of VRAM free)\nstrata verify: captured the 4-token window (upload no error, sync no error) in 2.5 ms\nstrata verify: capturing the 4-token window (1290 MiB of VRAM free)\nstrata verify: captured the 4-token window (upload no error, sync no error) in 6.9 ms\nstrata verify: capturing the 3-token window (782 MiB of VRAM free)\nstrata verify: captured the 3-token window (upload no error, sync no error) in 2.3 ms\nstrata verify: capturing the 3-token window (1282 MiB of VRAM free)\nstrata verify: captured the 3-token window (upload no error, sync no error) in 11.5 ms\nstrata verify: capturing the 2-token window (780 MiB of VRAM free)\nstrata verify: captured the 2-token window (upload no error, sync no error) in 1.2 ms\nstrata verify: capturing the 2-token window (1272 MiB of VRAM free)\nstrata verify: captured the 2-token window (upload no error, sync no error) in 10.2 ms\nstrata verify: capturing the 1-token window (778 MiB of VRAM free)\nstrata verify: captured the 1-token window (upload no error, sync no error) in 0.9 ms\nstrata verify: capturing the 1-token window (1262 MiB of VRAM free)\nstrata verify: captured the 1-token window (upload no error, sync no error) in 7.4 ms\nstrata decode timing: 55 windows, avg T 2.60, 2.33 tokens/window, 119.27 ms/window = adapt wait 8.36 + verify 96.81 (GPU-reach wait 3.38 + per-layer host 2.08 [plan 0.12 actq 0.13 jobs 38.97 CPU 44.19] + stage 0.01) + commit/emit 0.80 + draft 3.08 + adapt join 10.21 + other 0.00; per layer-window: CPU experts 7.27 (9.39 entries), VRAM hits 15.57, PCIe 1.02; 59.1 swaps/window\nstrata serve: prompt 26 tokens = 0 reused + 26 read in 1435 ms (18.1 tok/s), 128 generated in 6560 ms (19.5 tok/s), drafts accepted 73 of 88, 1 checkpoints\nstrata serve: decode expert cache hit rate: 62.4% (41107 hits / 65894 lookups); 2746 more read by the GPU over PCIe or from another GPU (4.0% of all 68640 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 1776 exchanged with the VRAM tier, 2760 blob reads from the file\nstrata serve: expert tiers: GPU 41107 hits this request; since the start RAM 28428 blobs, files 2760 blobs 14376.0 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 77827.2 MB from storage (9572 major faults) for 14376.0 MB of expert reads; page cache held 36825.2 MB at the read, not 20498.4 MB; io prefetch: 133 read ahead (19025.7 MB by pread), 94 used, 39 unused, 40 skipped (cached), 0 dropped; decode waited 12886.8 ms in 7632 fetches; decode gate: cache room 0.12 of the experts, read-ahead used 66%, page cache held 30% of the decode's reads (EWMA), closed, closed in 61 windows so far, 1 flips; read ahead 322.1 MB, 224.7 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+    "choices_sha256": "9820a4c4b1a9dc1d1029160801767f9f39abde7a613728259cf8a220bf35f928"
+  },
+  "long_prompt": {
+    "label": "long-prompt",
+    "request": {
+      "model": "qwen3.8-flash-next-iq4_xs",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read these maintenance notes and then write a detailed general checklist covering inspection, diagnosis, repair and documentation.\nEntry 0001: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0002: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0003: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0004: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0005: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0006: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0007: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0008: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0009: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0010: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0011: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0012: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0013: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0014: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0015: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0016: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0017: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0018: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0019: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0020: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0021: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0022: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0023: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0024: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0025: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0026: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0027: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0028: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0029: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0030: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0031: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0032: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0033: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0034: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0035: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0036: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0037: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0038: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0039: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0040: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0041: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0042: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0043: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0044: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0045: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0046: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0047: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0048: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0049: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0050: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0051: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0052: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0053: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0054: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0055: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0056: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0057: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0058: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0059: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0060: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0061: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0062: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0063: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0064: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0065: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0066: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0067: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0068: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0069: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0070: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0071: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0072: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0073: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0074: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0075: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0076: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0077: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0078: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0079: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0080: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0081: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0082: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0083: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0084: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0085: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0086: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0087: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0088: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0089: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0090: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0091: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0092: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0093: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0094: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0095: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0096: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0097: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0098: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0099: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0100: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0101: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0102: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0103: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0104: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0105: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0106: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0107: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0108: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0109: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0110: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0111: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0112: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0113: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0114: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0115: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0116: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0117: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0118: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0119: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0120: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0121: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0122: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0123: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0124: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0125: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0126: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0127: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0128: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0129: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0130: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0131: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0132: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0133: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0134: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0135: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0136: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0137: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0138: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0139: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0140: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0141: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0142: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0143: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0144: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0145: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0146: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0147: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0148: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0149: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0150: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0151: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0152: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0153: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0154: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0155: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0156: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0157: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0158: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0159: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0160: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0161: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0162: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0163: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0164: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0165: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0166: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0167: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0168: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0169: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0170: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0171: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0172: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0173: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0174: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0175: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0176: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0177: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0178: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0179: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0180: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0181: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0182: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0183: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0184: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0185: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0186: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0187: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0188: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0189: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0190: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0191: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0192: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0193: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0194: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0195: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0196: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0197: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0198: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0199: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0200: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0201: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0202: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0203: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0204: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0205: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0206: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0207: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0208: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0209: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0210: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0211: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0212: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0213: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0214: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0215: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0216: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0217: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0218: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0219: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0220: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0221: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0222: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0223: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0224: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0225: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0226: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0227: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0228: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0229: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0230: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0231: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0232: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0233: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0234: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0235: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0236: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0237: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0238: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0239: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0240: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0241: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0242: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0243: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0244: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0245: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0246: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0247: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0248: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0249: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0250: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0251: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0252: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0253: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0254: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0255: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0256: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0257: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0258: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0259: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0260: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0261: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0262: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0263: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0264: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0265: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0266: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0267: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0268: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0269: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0270: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0271: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0272: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0273: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0274: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0275: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0276: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0277: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0278: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0279: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nEntry 0280: The maintenance team inspected the water pump, checked the pressure gauge, replaced a worn seal, and recorded the result in the service log.\nWrite the checklist without listing individual entry numbers."
+        }
+      ],
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "seed": 1234,
+      "max_tokens": 256,
+      "reasoning_effort": "none",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stream": false
+    },
+    "response": {
+      "id": "chatcmpl-c8d90d80878d484481dd2a2a",
+      "object": "chat.completion",
+      "created": 1796007998,
+      "model": "qwen3.8-flash-next-iq4_xs",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Based on the repetitive nature of the maintenance notes provided (Entries 0001–0280), the following is a generalized, detailed checklist for water pump maintenance. This checklist expands on the four core actions mentioned in the logs: **Inspection**, **Diagnosis**, **Repair**, and **Documentation**.\n\n### Water Pump Maintenance Checklist\n\n#### 1. Inspection Phase\n*   **Visual Inspection of the Pump Assembly:**\n    *   Check the pump housing for cracks, corrosion, or signs of physical damage.\n    *   Inspect all external connections (inlet/outlet pipes, fittings) for leaks or loose joints.\n    *   Verify that the pump is securely mounted and free from excessive vibration.\n    *   Check for any visible fluid leaks around the shaft seal area.\n*   **Pressure Gauge Inspection:**\n    *   Visually inspect the pressure gauge face for cracks, fogging, or damage.\n    *   Ensure the gauge needle is at zero when the system is depressurized (if applicable).\n    *   Check that the gauge is securely attached and not leaking at the connection point.\n\n#### 2. Diagnosis Phase\n*   **Pressure Reading Analysis:**\n    *   Record the current operating"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 9842,
+        "completion_tokens": 256,
+        "total_tokens": 10098,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 9842,
+        "prompt_ms": 15429.0,
+        "prompt_per_token_ms": 1.568,
+        "prompt_per_second": 637.9,
+        "predicted_n": 256,
+        "predicted_ms": 11670.3,
+        "predicted_per_token_ms": 45.587,
+        "predicted_per_second": 21.9,
+        "draft_n": 173,
+        "draft_n_accepted": 143
+      }
+    },
+    "wall_s": 27.130469082000673,
+    "engine_log": "strata serve: conversation cache: parked 446 tokens in 77.7 ms; parked=4 bytes=970078912 evictions=0 snapshot_bytes=243711056 reused_kv_bytes=850560\nstrata: prompt experts on the fused int8 kernels (STRATA_PF_FUSED=1, #136)\nstrata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off\nstrata decode timing: 113 windows, avg T 2.53, 2.27 tokens/window, 103.28 ms/window = adapt wait 8.19 + verify 84.15 (GPU-reach wait 3.57 + per-layer host 0.73 [plan 0.11 actq 0.11 jobs 29.77 CPU 40.15] + stage 0.17) + commit/emit 0.74 + draft 3.13 + adapt join 7.06 + other 0.00; per layer-window: CPU experts 6.47 (8.20 entries), VRAM hits 16.17, PCIe 0.92; 38.9 swaps/window\nstrata serve: prompt 9842 tokens = 0 reused + 9842 read in 15429 ms (637.9 tok/s), 256 generated in 11670 ms (21.9 tok/s), drafts accepted 143 of 173, 1 checkpoints\nstrata serve: decode expert cache hit rate: 66.4% (87709 hits / 132168 lookups); 5112 more read by the GPU over PCIe or from another GPU (3.7% of all 137280 routed)\nstrata serve: resident RAM: 40.00 GiB of experts in RAM, 28264 exchanged with the VRAM tier, 26003 blob reads from the file\nstrata serve: expert tiers: GPU 87709 hits this request; since the start RAM 487632 blobs, files 26003 blobs 74494.2 MB read (the GGUF in place)\nstrata serve: file tier I/O this request: the OS read 17396.9 MB from storage (6485 major faults) for 32552.2 MB of expert reads; page cache held 15717.6 MB at the read, not 16834.6 MB; io prefetch: 0 read ahead (19913.4 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 4599.9 ms in 2535 fetches; decode gate: cache room 0.18 of the experts, read-ahead used 66%, page cache held 83% of the decode's reads (EWMA), closed, closed in 1132 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)\n",
+    "choices_sha256": "56899526f37dcd8eb14139d09bc097751d2cbbead2ddaa4524d33d631c436ae2"
+  },
+  "gpu_loaded": "0, NVIDIA GeForce RTX 5070 Ti, 14648 MiB, 16303 MiB, 94 %, 75.93 W, 47, 4, 16\n1, NVIDIA GeForce RTX 4060, 7030 MiB, 8188 MiB, 5 %, [N/A], 43, 3, 4\n",
+  "status": "complete",
+  "protected_after": {
+    "<STRATA_ROOT>/strata-iq4_xs.json": "3ebe903c3c3786e5c833b0d755763b15a44d8ba4eda3822f01e91d550f4ae756",
+    "<STRATA_ROOT>/engine/strata": "97e1ef79fddf1def725c03f6539d69c112a9aabf8c205c4fd4b9e9fddf67571b",
+    "<STRATA_ROOT>/engine/profiles/expert-profile-iq4_xs.bin": "11e7b9cf8448d71c6e71a70659714a0915759a691e07825d2630a5cd1d2f8f38",
+    "<STRATA_DATA>/mtp/rt/draft_vocab.bin": "04e2cf36c8dbca2187a72a00956b204113e8a107478e8301c3982b6d960a29a2"
+  },
+  "production_unchanged": true,
+  "gpu_after": "0, NVIDIA GeForce RTX 5070 Ti, 2 MiB, 16303 MiB, 0 %, 24.26 W, 42, 2, 16\n1, NVIDIA GeForce RTX 4060, 2 MiB, 8188 MiB, 0 %, [N/A], 41, 1, 4\n",
+  "finished_at": "2026-11-30T10:07:13+0700"
+}

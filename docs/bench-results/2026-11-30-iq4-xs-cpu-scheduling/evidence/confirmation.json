@@ -1,0 +1,153 @@
+{
+  "short_confirmation_matches": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "long_confirmation_match": false,
+  "short_gain_percent": 9.98943985975873,
+  "cpu_expert_time_reduction_percent": 28.364659625744647,
+  "protected_files_unchanged_all_runs": true,
+  "gpu_after": "0, NVIDIA GeForce RTX 5070 Ti, 2 MiB, 16303 MiB, 0 %, 24.88 W, 42, 4, 16\n1, NVIDIA GeForce RTX 4060, 2 MiB, 8188 MiB, 0 %, [N/A], 42, 1, 4\n",
+  "baseline_matched": {
+    "label": "baseline-confirm",
+    "variant": "baseline",
+    "status": "complete",
+    "requests": 6,
+    "tokens": 2304,
+    "decode_ms": 68013.4,
+    "weighted_tps": 33.875677440033876,
+    "language_tps": {
+      "english": 28.648485323246682,
+      "code": 32.64181978145282,
+      "vietnamese": 43.444811512875056
+    },
+    "draft_acceptance": 0.8416616496086695,
+    "cpu_expert_ms_per_output_token": 14.117617187499999,
+    "cpu_expert_us_per_distinct_job_approx": 119.12951737862386,
+    "cpu_expert_ms_per_window": 35.90175496688742,
+    "logged_file_wait_ms_per_output_token": 4.192925347222222,
+    "static_slices": true,
+    "ram_budget_line": "FileExpertSource: RAM budget 40.00 GiB: 16166 of the 44.83 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files",
+    "cache_lines": [
+      "strata generate: expert cache auto: 6.34 GiB free, 700 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 2396 slots",
+      "strata generate: expert cache 2126 slots, 5.40 GiB of VRAM; policy is",
+      "strata generate: layer split: CUDA1 runs layers 5-47, expert cache 2335 slots (5.19 GiB), 2335 of its 22016 profiled pairs; slot 0 verified",
+      "strata generate: #4870 mid-coverage expert cache (4461 of 24576 slots, 18.2%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92"
+    ],
+    "worker_line": "strata generate: 9 pool workers on logical processors 2,4,6,8,10,12,13,14,15, the host thread on 0 (draining too) (--host-core first)",
+    "production_unchanged": true,
+    "long_prompt_timings": {
+      "cache_n": 0,
+      "prompt_n": 9842,
+      "prompt_ms": 15429.0,
+      "prompt_per_token_ms": 1.568,
+      "prompt_per_second": 637.9,
+      "predicted_n": 256,
+      "predicted_ms": 11670.3,
+      "predicted_per_token_ms": 45.587,
+      "predicted_per_second": 21.9,
+      "draft_n": 173,
+      "draft_n_accepted": 143
+    },
+    "choice_hashes": {
+      "english-1": "07e899f30c979b7f02756255b79d455fe19bd217e23bb14543cec0a117d31b82",
+      "code-1": "af0429d7106492814838a96de8cc35480a74a36e52ca106c03894fbc1c9ec7d4",
+      "vietnamese-1": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd",
+      "english-2": "604754f6c13af6d3c209f14ea5e894a712c75d7c4279c1fd6e19764b20f11997",
+      "code-2": "30cf5b67cef5104e60b1226c479cc7a6626a47d0a931096aa8862a429b7ea904",
+      "vietnamese-2": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd"
+    }
+  },
+  "best_confirmation": {
+    "label": "all-cores-confirm",
+    "variant": "all-cores-two-phase",
+    "status": "complete",
+    "requests": 6,
+    "tokens": 2304,
+    "decode_ms": 61836.3,
+    "weighted_tps": 37.25966786499192,
+    "language_tps": {
+      "english": 31.434056016470137,
+      "code": 36.93444136657433,
+      "vietnamese": 46.2355363442621
+    },
+    "draft_acceptance": 0.8416616496086695,
+    "cpu_expert_ms_per_output_token": 10.113203125,
+    "cpu_expert_us_per_distinct_job_approx": 85.3388352603849,
+    "cpu_expert_ms_per_window": 25.718344370860926,
+    "logged_file_wait_ms_per_output_token": 5.336631944444445,
+    "static_slices": false,
+    "ram_budget_line": "FileExpertSource: RAM budget 40.00 GiB: 16166 of the 44.83 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files",
+    "cache_lines": [
+      "strata generate: expert cache auto: 6.34 GiB free, 700 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 2396 slots",
+      "strata generate: expert cache 2126 slots, 5.40 GiB of VRAM; policy is",
+      "strata generate: layer split: CUDA1 runs layers 5-47, expert cache 2335 slots (5.19 GiB), 2335 of its 22016 profiled pairs; slot 0 verified",
+      "strata generate: #4870 mid-coverage expert cache (4461 of 24576 slots, 18.2%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92"
+    ],
+    "worker_line": "strata generate: 13 pool workers on logical processors 2,4,6,8,10,12,13,14,15,16,17,18,19, the host thread on 0 (draining too) (--host-core first)",
+    "production_unchanged": true,
+    "long_prompt_timings": {
+      "cache_n": 0,
+      "prompt_n": 9842,
+      "prompt_ms": 13858.5,
+      "prompt_per_token_ms": 1.408,
+      "prompt_per_second": 710.2,
+      "predicted_n": 256,
+      "predicted_ms": 7520.1,
+      "predicted_per_token_ms": 29.375,
+      "predicted_per_second": 34.0,
+      "draft_n": 171,
+      "draft_n_accepted": 145
+    },
+    "choice_hashes": {
+      "english-1": "07e899f30c979b7f02756255b79d455fe19bd217e23bb14543cec0a117d31b82",
+      "code-1": "af0429d7106492814838a96de8cc35480a74a36e52ca106c03894fbc1c9ec7d4",
+      "vietnamese-1": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd",
+      "english-2": "604754f6c13af6d3c209f14ea5e894a712c75d7c4279c1fd6e19764b20f11997",
+      "code-2": "30cf5b67cef5104e60b1226c479cc7a6626a47d0a931096aa8862a429b7ea904",
+      "vietnamese-2": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd"
+    }
+  },
+  "best_first": {
+    "label": "all-cores-two-phase",
+    "variant": "all-cores-two-phase",
+    "status": "complete",
+    "requests": 6,
+    "tokens": 2304,
+    "decode_ms": 61701.6,
+    "weighted_tps": 37.34100898518029,
+    "language_tps": {
+      "english": 31.300945549396804,
+      "code": 36.45511938102245,
+      "vietnamese": 47.70601170288099
+    },
+    "draft_acceptance": 0.8416616496086695,
+    "cpu_expert_ms_per_output_token": 10.241041666666668,
+    "cpu_expert_us_per_distinct_job_approx": 86.4175827266798,
+    "cpu_expert_ms_per_window": 26.04344370860927,
+    "logged_file_wait_ms_per_output_token": 5.1592447916666675,
+    "static_slices": false,
+    "ram_budget_line": "FileExpertSource: RAM budget 40.00 GiB: 16166 of the 44.83 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files",
+    "cache_lines": [
+      "strata generate: expert cache auto: 6.34 GiB free, 700 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 2396 slots",
+      "strata generate: expert cache 2126 slots, 5.40 GiB of VRAM; policy is",
+      "strata generate: layer split: CUDA1 runs layers 5-47, expert cache 2335 slots (5.19 GiB), 2335 of its 22016 profiled pairs; slot 0 verified",
+      "strata generate: #4870 mid-coverage expert cache (4461 of 24576 slots, 18.2%): adaptive defaults every 4 -> 2, swaps 96 -> 192, decay 0.70 -> 0.92"
+    ],
+    "worker_line": "strata generate: 13 pool workers on logical processors 2,4,6,8,10,12,13,14,15,16,17,18,19, the host thread on 0 (draining too) (--host-core first)",
+    "production_unchanged": true,
+    "long_prompt_timings": null,
+    "choice_hashes": {
+      "english-1": "07e899f30c979b7f02756255b79d455fe19bd217e23bb14543cec0a117d31b82",
+      "code-1": "af0429d7106492814838a96de8cc35480a74a36e52ca106c03894fbc1c9ec7d4",
+      "vietnamese-1": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd",
+      "english-2": "604754f6c13af6d3c209f14ea5e894a712c75d7c4279c1fd6e19764b20f11997",
+      "code-2": "30cf5b67cef5104e60b1226c479cc7a6626a47d0a931096aa8862a429b7ea904",
+      "vietnamese-2": "6e85cec4b2c1110f4ce6b1d4b5648edf9066f8d641cbfa0870f4d009d64351bd"
+    }
+  }
+}

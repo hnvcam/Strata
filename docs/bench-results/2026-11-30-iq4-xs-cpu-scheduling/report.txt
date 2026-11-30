@@ -1,0 +1,71 @@
+Qwen3.8-Flash-Next UD-IQ4_XS: local CPU scheduling investigation
+Measured 2026-11-30; Intel i5-13500 (6P+8E), 64 GB RAM, Linux.
+RTX 4060 8 GB PCIe 3.0 x4 runs layers 0-4; RTX 5070 Ti 16 GB PCIe 4.0 x16 runs layers 5-47 and head/MTP.
+Installed engine 0.1.70; source checkout 6d72e907a0b2d39a711638669d7d902a8cec8772.
+Engine SHA256: 97e1ef79fddf1def725c03f6539d69c112a9aabf8c205c4fd4b9e9fddf67571b
+
+CONCLUSION
+The best tested scheduler configuration repeated at 37.34 and 37.26 tok/s.
+The matched 40 GiB RAM baseline was 33.88 tok/s: 10.0% faster in the confirmation.
+Logged CPU expert execution time per output token fell 28.4%, from 14.12 to 10.11 ms.
+These host CPU timing counters are not disjoint GPU critical-path measurements and must not be summed with other counters.
+
+SHORT-REQUEST SCREEN (total generated tokens / summed engine decode time)
+Each row: 6 requests, English/code/Vietnamese twice, 384 tokens each; 128-token warmup excluded.
+Variant | actual RAM complement | workers + caller | TPS | CPU expert ms/output token
+baseline | 37.98 GiB | 9 + caller excluded in static phases | 31.20 | 14.37
+dynamic | 40.00 GiB | 9 + caller | 34.09 | 10.44
+dynamic-two-phase | 40.00 GiB | 9 + caller | 34.06 | 11.06
+p-cores-two-phase | 40.00 GiB | 5 + caller | 33.16 | 12.72
+all-cores-two-phase | 40.00 GiB | 13 + caller | 37.34 | 10.24
+baseline-confirm | 40.00 GiB | 9 + caller excluded in static phases | 33.88 | 14.12
+all-cores-confirm | 40.00 GiB | 13 + caller | 37.26 | 10.11
+
+The initial baseline was RAM-clamped and is not the primary comparison. The baseline-confirm and all-cores-confirm runs both held exactly 40 GiB, 16166 CPU-resident experts, and the same GPU cache sizes.
+File I/O varies between runs; these results establish a useful configuration candidate, not a universal optimum or isolated worker-count effect. Dynamic scheduling with 9 workers reduced CPU time too, but file waiting obscured the wall-time benefit in that arm.
+
+LONG-PROMPT CHECK (one request per arm; separate from the short-request aggregate)
+baseline-confirm: 9842 prompt tokens read, 15429.0 ms prompt, 256 output tokens, 11670.3 ms decode, 21.9 tok/s.
+all-cores-confirm: 9842 prompt tokens read, 13858.5 ms prompt, 256 output tokens, 7520.1 ms decode, 34.0 tok/s.
+Long responses differ, so their speed difference is not a controlled identical-output speedup. Do not generalize it into a 55% claim.
+
+CORRECTNESS AND QUALITY LIMITS
+Confirmation short-response choices match exactly: 6/6.
+Long-response choices match exactly: False. Both are coherent maintenance checklists; this is not a formal quality evaluation.
+All 40 GiB runs also matched the 6 short response choices across the scheduler variants.
+Target weights, all expert contributions, Q2 MTP runtime and all 248320 draft IDs were retained. Tail skipping was off in every run.
+No claim of broad quality equivalence, full 128K-context performance, sampled-output parity or universal deterministic output is made.
+The cause of long-response divergence was not isolated. Existing adaptive placement and CPU/GPU arithmetic differences are possible contributors; scheduling cannot be assigned as its sole cause from these runs.
+
+ISSUE #7154: CONFIRMED ACTIVATION IN THIS TWO-GPU CONFIGURATION
+The baseline startup prints "expert pool: static row slices on", followed by "L3 prefetch off" because it requires one GPU.
+The local generate.cpp enables static slices before checking multi-GPU eligibility for actual prefetch. The primary 4060 clears the low-VRAM gate, and the pool is shared by the stages.
+Clearing STRATA_L3_PF and STRATA_POOL_STATIC removes that static execution mode. The two-phase test also clears STRATA_POOL_DEP.
+Only software settings were tested. No PolyStrata kernel was ported, no compilation occurred, and nothing was installed.
+
+ACTUAL EXPERT RESIDENCY
+Every test had 2126 of 2560 expert instances cached for the 4060's layers, and 2335 of 22016 for the 5070 Ti's layers.
+The current 5-layer 4060 stage is not fully resident. This investigation preserved the existing split and reserves, rather than changing placement.
+
+METHOD AND REPRODUCTION
+Run scheduling.py with a variant and a unique --label. Sanitized configs, request bodies, responses and logs are in evidence/. Original records, expert-profile copies and low-rate GPU/RAM telemetry remain local.
+Constants: original GPU order [1,0], split 5, context 131072, int8 KV, prefill 4096, PCIe fraction .20, spec 4, cutoff .70; existing adaptive expert cache stays enabled.
+All test starts use independent copies of one production profile seed. Profile saves target only those copies.
+Common test overrides: greedy temperature 0/seed 1234, no thinking, suffix lookup off, tail skip 0, host decode timing on. Production disk chunk cache is disconnected in test configs. No GPU event profiler was enabled.
+No OS cache flushing or swap-policy changes were performed. The first startup changed available reclaimable memory; it was repeated under matched RAM residency.
+
+APPLIED CONFIGURATION (after user approval)
+The tracked repository-root strata-iq4_xs.json now has only these scheduling changes:
+  env STRATA_L3_PF=0, STRATA_POOL_STATIC=0, STRATA_POOL_DEP=0
+  args --pool-workers 13 (13 workers plus the host: all 14 physical cores)
+It keeps original model paths, profile paths, full draft vocabulary, GPU split, reserves, context, RAM budget and disk cache settings.
+
+STATE AT THE END OF MEASUREMENTS (before applying the approved config)
+All test servers stopped. Both GPUs returned to 2 MiB used.
+Production config, installed executable, production expert profile and full draft vocabulary retained their initial SHA256 values after every test.
+Only this new benchmark directory was created; the pre-existing 2026-11-29 benchmark directory was left alone.
+
+APPLICATION AND PUBLICATION
+The user approved applying, committing and pushing the tested settings, and explicitly requested tracking the exact machine-specific Qwen config. The root config is therefore included with its original machine paths, and .gitignore exempts this one config. Benchmark copies replace local root/data/home paths with placeholders and trim trailing log whitespace; numerical measurements are unchanged.
+No runtime, model, production expert-profile or draft-vocabulary bytes were changed. The settings take effect at the next normal Qwen start; no server was restarted for application.
+A temporary harness port-reuse check failed before launching the dynamic arm. SO_REUSEADDR corrected the check; no model request ran in that failed invocation. All seven recorded benchmark starts completed.

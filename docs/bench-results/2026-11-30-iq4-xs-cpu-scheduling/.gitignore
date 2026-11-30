@@ -1,0 +1,9 @@
+# Original machine-specific measurement artifacts stay local; evidence/ has sanitized copies.
+/*-config.json
+/*-results.json
+/*-telemetry.jsonl
+/*-profile.bin
+/profile-seed.bin
+/proposed-config.json
+/summary.json
+/confirmation.json

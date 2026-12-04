@@ -33,9 +33,7 @@
   "--expert-profile-save",
   "/home/hnvcam/Workplace/Strata/engine/profiles/expert-profile-iq4_xs.bin",
   "--expert-profile-save-every",
-  "10",
-  "--pool-workers",
-  "13"
+  "10"
  ],
  "cwd": "/home/hnvcam/Workplace/Strata",
  "tokenizer": "/home/hnvcam/Workplace/Strata-data/packs/ud-iq4_xs/tokenizer",
@@ -58,10 +56,5 @@
  "chunk_cache_disk_mib": 16384,
  "chunk_cache_disk_days": 3,
  "chunk_cache_disk_max_tokens": 12288,
- "chunk_cache_disk_usage": "filesystem",
- "env": {
-  "STRATA_L3_PF": "0",
-  "STRATA_POOL_STATIC": "0",
-  "STRATA_POOL_DEP": "0"
- }
+ "chunk_cache_disk_usage": "filesystem"
 }

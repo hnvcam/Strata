@@ -1,6 +1,6 @@
 # Local Qwen IQ4_XS CPU scheduling, 2026-11-30
 
-The tested scheduler settings are applied in the repository-root
+The tested scheduler settings were applied on November 30 in the repository-root
 [strata-iq4_xs.json](../../../strata-iq4_xs.json), which is now tracked at the
 owner's explicit request. It retains this machine's original paths, GPU order,
 five-layer 4060 split, model, memory budget and all 248,320 draft token IDs.
@@ -23,7 +23,7 @@ Q2 MTP/full vocabulary, context capacity 131,072. These are local measurements,
 not new upstream defaults. The 4060 actually cached 2,126 of its 2,560 experts;
 the placement was kept unchanged in every arm.
 
-The config sets `STRATA_L3_PF=0`, `STRATA_POOL_STATIC=0`, `STRATA_POOL_DEP=0` and
+The November 30 config set `STRATA_L3_PF=0`, `STRATA_POOL_STATIC=0`, `STRATA_POOL_DEP=0` and
 `--pool-workers 13`. The baseline auto-enabled static slices even though actual
 L3 prefetch was disabled for the two-GPU split, matching the activation mechanism
 reported in [issue #7154](https://github.com/Niko1221/Strata/issues/7154).
@@ -48,3 +48,33 @@ The config was applied only after approval. No engine source changed, no build
 or installation was needed, and no server was restarted during application.
 The measured benefit applies to these workloads; file I/O varies, and full-128K
 performance and broad quality equivalence were not tested.
+
+## December 4 recheck and rollback
+
+The recheck used the same engine 0.1.70, Qwen3.8-Flash-Next UD-IQ4_XS, GPU split,
+35.5 GiB expert RAM budget and all 248,320 draft tokens in both arms. The current
+settings at the time used 13 workers and dynamic two-phase scheduling. The prior
+settings used the engine defaults, which selected nine workers and static row
+slices on this machine. The test used copies of the same expert profile and
+kept suffix lookup enabled. It ran without the disk prefix cache.
+
+| Workload | Prior settings | 13-worker settings |
+| --- | ---: | ---: |
+| Short replies | 25.32 tok/s | 27.66 tok/s |
+| Fresh 40K prompt | 26.8 tok/s | 28.1 tok/s |
+| Cached 40K follow-up | 23.2 tok/s | 20.7 tok/s |
+| Fresh 96K prompt | 25.4 tok/s | 22.2 tok/s |
+| Cached 96K follow-up | 27.0 tok/s | 24.4 tok/s |
+
+The three short replies matched exactly. The long replies differed, and the
+40K follow-up with 13 workers took more draft verification rounds. With 13
+workers, the fresh 96K request also read 293.1 GB from storage versus 24.0 GB
+with the prior settings. Prompt processing took 201.9 seconds versus 110.6
+seconds. The 96K follow-up read 6.25 GB versus 1.84 GB. The output and storage
+differences limit what these timings establish about the scheduler itself.
+The detailed measurements are saved locally in
+`engine/.build-records/cpu-scheduling-recheck-20261204/measurements.json`.
+
+At the owner's request, the four scheduling overrides were removed. The
+restored config matches the saved pre-change config byte for byte. It takes
+effect at the next normal start.

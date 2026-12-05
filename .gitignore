@@ -143,3 +143,6 @@ node_modules/
 /engine/inkling-*/
 /engine/profiles/
 /third_party/
+
+# scratch folder of local audit scripts (never committed)
+_tmp_audit/

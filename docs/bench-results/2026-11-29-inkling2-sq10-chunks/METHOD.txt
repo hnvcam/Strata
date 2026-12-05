@@ -1,0 +1,38 @@
+Inkling 2 Mini SQ10 chunk comparison — 2026-11-29
+
+Hardware: Intel Core i5-13500, RTX 4060 8 GiB only, 8 CPU expert workers.
+The separate RTX 5070 Ti server is left running and is not used for this test.
+Installed strata-inkling 0.1.70, original SQ10 model. Full artifact hashes are in manifest.json.
+
+Common settings: max-context 65536, parallel 1, k8v8 Q8 K and V,
+kv-offload off, drafting off, no image reader. Temperature 1, top_p 1,
+top_k 128, seed 1234. Native --serve requests (the same serving path used by
+Strata's Python wrapper), not the engine's synthetic --bench path.
+
+Requested and effective chunks must match. Reserve is tuned separately for
+each chunk to leave room for the complete 64k KV cache, plus about 0.5 GiB
+for growth and runtime headroom; all remaining memory is used for experts.
+The cache grows as needed, so 16k and 32k prompts use less VRAM than a
+filled 64k context. This compares two practical memory placements, not an
+isolated chunk-only kernel change with identical expert residency.
+
+One fresh engine per chunk: short 32-token warmup, then an exact 16384-token
+prompt and an exact 32768-token prompt. Each prompt contains actual public
+repository documentation and requests a long guide; identical prompt token
+IDs are used across chunks. BCO clears prefix and checkpoint reuse before
+each request. Generated-token limit is 256. DONE records must show zero
+reused prompt tokens. One measured trial per cell; no statistical claim.
+
+Native DONE timings are used: prompt_tps = prompt_tokens * 1000 / prompt_ms;
+decode_tps = generated_tokens * 1000 / decode_ms (the server's convention).
+Wall time and actual generated counts are retained. GPU telemetry is sampled
+every second; power.draw may be unavailable. Raw protocol, startup logs,
+configuration, token inputs/outputs and telemetry are retained alongside results.
+
+No installed binary or user configuration is changed. Only test engines
+created by this harness are closed, using their normal QUIT command.
+
+Final comparison explicitly sets STRATA_INK_DRAFTER=off in BOTH cases.
+The engine otherwise includes an available DFlash sidecar in KV fit sizing,
+even with --draft off. The initial 512 attempt advertised only 32704 context
+and was rejected before timing. Pilot records are preserved in pilot-sidecar-reserve/.

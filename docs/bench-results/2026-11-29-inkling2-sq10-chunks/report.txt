@@ -1,0 +1,23 @@
+Measured RTX 4060 / Inkling 2 Mini SQ10 chunk comparison, 2026-11-29
+64k context; Q8 K+V; np=1; drafting off; 8 CPU workers; GPU KV only.
+One measured trial per cell; identical exact-length prompts; 256 generated tokens; zero prefix reuse.
+Chunk  Prompt  Prefill TPS  Decode TPS  Total wall s  VRAM experts / 3072  Peak GPU MiB
+ 2048   16384       530.4        23.3        41.939            667               6674
+ 2048   32768       482.2        22.8        79.232            667               6946
+  512   16384       185.5        26.1        98.162           1127               6648
+  512   32768       173.4        26.1       198.844           1127               6920
+
+Recorded total wall time (prompt processing + generation + request overhead):
+Chunk 2048, both prompt tests: 121.170 seconds
+Chunk 512, both prompt tests: 297.005 seconds
+All four measured tests: 418.176 seconds
+These totals exclude model loading, warmup, memory probes, pilot runs and time between tests.
+
+The reserves differ to maximize expert residency for each real chunk while budgeting the full 64k GPU KV cache.
+Thus the comparison includes the expert-residency effect of a larger chunk.
+GPU memory used is nvidia-smi device usage and excludes its separately reported driver-reserved memory.
+The cache grows on demand: measured 16k/32k VRAM use is below a full 64k context.
+The separate RTX 5070 Ti server was left running. User configuration and installed engine were not modified.
+Generation TPS includes reasoning tokens. Full 64k capacity is budgeted and advertised; measured prompts are 16k and 32k.
+See METHOD.txt, manifest.json, configurations, raw protocol/startup logs and GPU samples for reproduction.
+Raw records: /home/hnvcam/Workplace/Strata/engine/.build-records/inkling-chunks-20261129

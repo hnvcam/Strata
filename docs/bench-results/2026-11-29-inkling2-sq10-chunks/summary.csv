@@ -1,0 +1,5 @@
+requested_chunk,effective_chunk,context,prompt_tokens,generated_tokens,prefill_tps,decode_tps,prompt_seconds,decode_seconds,total_wall_seconds,vram_experts,total_experts,expert_pool_GiB,peak_gpu_used_MiB,min_gpu_free_MiB,max_gpu_temperature_C,kv_location,cached_prompt_tokens
+2048,2048,65536,16384,256,530.414,23.28,30.889,10.996,41.939,667,3072,1.78,6674.0,1133.0,63.0,GPU only,0
+2048,2048,65536,32768,256,482.171,22.798,67.959,11.229,79.232,667,3072,1.78,6946.0,861.0,67.0,GPU only,0
+512,512,65536,16384,256,185.543,26.108,88.303,9.806,98.162,1127,3072,3.01,6648.0,1159.0,59.0,GPU only,0
+512,512,65536,32768,256,173.373,26.133,189.003,9.796,198.844,1127,3072,3.01,6920.0,887.0,61.0,GPU only,0

@@ -21,7 +21,7 @@
   "template": "native",
   "model": "qwen4-35b-a3b-ud-q6_k_xl",
   "max_tokens": 8192,
-  "context_window_requested": 131072,
+  "context_window_requested": 262144,
   "inference_mode": true,
   "chunk_cache": "off",
   "use_mlock": false,
@@ -30,7 +30,7 @@
     1,
     0
   ],
-  "layer_split": 5,
+  "layer_split": 8,
   "vram-reserve-mib": "700,1152",
   "exe": "engine/q4-lite/strata",
   "lib_dirs": [
@@ -58,7 +58,7 @@
     "--kv",
     "int8",
     "--max-context",
-    "131072",
+    "262144",
     "--top-k",
     "20",
     "--top-p",
@@ -66,7 +66,8 @@
     "--pcie-frac",
     "0.20",
     "--spec-min-p",
-    "0.70"
+    "0.70",
+    "--vision"
   ],
   "vision_exe": "build-vision/bin/strata-vision",
   "vision_mmproj": "/media/hnvcam/AI/LLAMA_Models/UD-Q6_K_XL/mmproj-BF16.gguf",

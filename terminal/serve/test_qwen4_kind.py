@@ -198,6 +198,17 @@ class Pictures(unittest.TestCase):
         with with_info(None):
             self.assertIn("--vision", server.engine_args(dict(GGUF), EXE, announce=False))
 
+    def test_a_custom_gguf_of_the_persons_own_keeps_the_reader_unless_the_engine_says_no(self):
+        # a build name the family does not know (a Q6_K_XL the person downloaded): build_of_model_name gives None, and the
+        # engine program of this path takes --vision — only the engine's own --info word (images=0) drops it
+        custom = {**GGUF, "model_name": "qwen4-35b-a3b-ud-q6_k_xl"}
+        with with_info(None):
+            self.assertIn("--vision", server.engine_args(dict(custom), EXE, announce=False))
+        with with_info({"arch": "x", "images": "0"}), mock.patch("builtins.print") as pr:
+            args = server.engine_args(dict(custom), EXE, announce=True)
+        self.assertNotIn("--vision", args)
+        self.assertTrue(any("does not read images yet" in str(c) for c in pr.call_args_list))
+
     def test_info_lines_are_parsed(self):
         self.assertEqual(K.parse_info("junk\narch=qwen4 layers=40 images=1 mtp=1\n"), {"arch": "qwen4", "layers": "40", "images": "1", "mtp": "1"})
         self.assertEqual(K.parse_info("nothing here"), {})

@@ -141,6 +141,7 @@ node_modules/
 /engine/.build-records/
 /engine/.runtime-backups/
 /engine/inkling-*/
+/engine/q4-lite/
 /engine/profiles/
 /third_party/
 
